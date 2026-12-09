@@ -1,0 +1,24 @@
+---
+import { site } from '@/config/site';
+import Button from './Button.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+---
+{site.showJoinTeam && (
+  <section class="section" aria-labelledby="join-callout-h">
+    <div class="container-x">
+      <div class="reveal relative overflow-hidden rounded-[2rem] border border-sand-deep bg-sand p-8 sm:p-14">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p class="eyebrow mb-4">Now welcoming stylists</p>
+            <h2 id="join-callout-h">Two chairs are open. Come build your book with us.</h2>
+            <p class="lead mt-5 max-w-xl">Join as a commission stylist or rent a booth and run your own business inside a salon that is established, loyal and family-friendly. <PlaceholderBadge inline label="Placeholder copy" /></p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <Button href="/join-our-team">See both options</Button>
+            <Button href={site.phone.href} variant="secondary">Call to discuss</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

@@ -24,8 +24,7 @@ const { image, placeholder } = resolveImage(slot);
   <Image
     src={image}
     alt={alt}
-    widths={widths}
-    sizes={sizes}
+    {...(placeholder ? {} : { widths, sizes })}
     loading={priority ? 'eager' : 'lazy'}
     decoding={priority ? 'sync' : 'async'}
     fetchpriority={priority ? 'high' : 'auto'}

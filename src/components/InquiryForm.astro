@@ -5,12 +5,18 @@ interface Props { type: 'message' | 'bridal' | 'join'; id?: string; submitLabel?
 const { type, id = `form-${type}`, class: cls = '' } = Astro.props;
 const submitLabel = Astro.props.submitLabel ?? (type === 'join' ? 'Send inquiry' : 'Send message');
 const today = new Date().toISOString().slice(0, 10);
+const success =
+  type === 'join'
+    ? 'Thank you! Your inquiry is on its way. We will be in touch soon to talk through next steps.'
+    : type === 'bridal'
+      ? 'Thank you! We have your event details. We will call you back to talk through your plans and set up a time.'
+      : 'Thank you! Your message is on its way. We will call you back to talk it through and find a time that works.';
 const notice =
   type === 'join'
     ? 'This is an inquiry, not an application. We will call or email you to talk through next steps. We do not discuss terms in writing.'
     : 'This is not a booking. We schedule appointments by phone. Send us a message and we will call you back to find a time.';
 ---
-<form id={id} method="post" action="/api/contact" novalidate data-inquiry class:list={['space-y-5', cls]} aria-describedby={`${id}-notice`}>
+<form id={id} method="post" action="/api/contact" novalidate data-inquiry data-success={success} class:list={['space-y-5', cls]} aria-describedby={`${id}-notice`}>
   <p id={`${id}-notice`} class="rounded-xl border border-glass-deep/30 bg-glass-soft/60 px-4 py-3 text-[0.95rem] text-ink">
     <strong class="font-medium">{notice.split('. ')[0]}.</strong> {notice.split('. ').slice(1).join('. ')}
   </p>

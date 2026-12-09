@@ -1,0 +1,61 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ReviewsStrip from '@/components/ReviewsStrip.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
+import Button from '@/components/Button.astro';
+import { getCollection } from 'astro:content';
+import { site } from '@/config/site';
+
+export const prerender = true;
+const seo = site.seo.pages.reviews;
+const reviews = (await getCollection('reviews')).map((r) => r.data);
+---
+<Layout title={seo.title} description={seo.description}>
+  <PageHero eyebrow="Reviews" title="What our clients say." intro="We are proud of the relationships we have built. Here are words from the people in our chairs." />
+  <section class="section">
+    <div class="container-x">
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {reviews.map((r, i) => (<li class="reveal" style={`--d:${(i % 3) * 90}ms`}><ReviewCard {...r} /></li>))}
+      </ul>
+
+      {site.googleReviewsFeed && (
+        <div class="mt-20" data-google-feed hidden>
+          <h2 class="!text-3xl">Latest from Google</h2>
+          <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-google-list></ul>
+          <p class="mt-4 text-sm text-taupe-dark"><a class="link-u" data-google-link rel="noopener" target="_blank">Reviews from Google</a></p>
+        </div>
+      )}
+
+      <div class="reveal mt-14">
+        {site.googleReviewsUrl ? (
+          <Button href={site.googleReviewsUrl} variant="secondary" rel="noopener" target="_blank">Read more reviews on Google</Button>
+        ) : (
+          <p class="text-taupe-dark">Read more reviews on Google (link coming soon).</p>
+        )}
+      </div>
+    </div>
+  </section>
+</Layout>
+{site.googleReviewsFeed && (
+  <script>
+    const box = document.querySelector<HTMLElement>('[data-google-feed]');
+    if (box) {
+      fetch('/api/google-reviews').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!d || !d.reviews?.length) return;
+        const list = box.querySelector('[data-google-list]')!;
+        for (const v of d.reviews) {
+          const li = document.createElement('li');
+          li.className = 'rounded-2xl bg-sand p-6';
+          const p = document.createElement('p'); p.textContent = `“${v.text}”`; p.className = 'font-serif text-xl';
+          const f = document.createElement('p'); f.className = 'mt-3 text-sm text-taupe-dark';
+          f.textContent = `${v.author} · ${'★'.repeat(Math.round(v.rating))} · ${v.when}`;
+          li.append(p, f); list.append(li);
+        }
+        const a = box.querySelector<HTMLAnchorElement>('[data-google-link]')!;
+        if (d.mapsUri) a.href = d.mapsUri;
+        box.hidden = false;
+      }).catch(() => {});
+    }
+  </script>
+)}

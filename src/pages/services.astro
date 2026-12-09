@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Img from '@/components/Img.astro';
+import Button from '@/components/Button.astro';
+import Faq from '@/components/Faq.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/config/site';
+
+export const prerender = true;
+const seo = site.seo.pages.services;
+const categories = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const faqs = (await getCollection('faqs')).filter((f) => f.data.page === 'services').map((f) => f.data);
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+<Layout title={seo.title} description={seo.description} jsonLd={[faqLd]}>
+  <PageHero eyebrow="Services" title="Everything you need to feel like yourself." intro="From a trusted cut to color correction and wedding-day hair. We schedule by phone so every client gets the time they deserve.">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button href={site.phone.href}>Call {site.phone.display}</Button>
+      <Button href="/contact#message" variant="secondary">Send a Message</Button>
+    </div>
+  </PageHero>
+
+  <nav aria-label="Service categories" class="sticky top-16 z-30 border-b border-sand-deep bg-ivory/95 backdrop-blur sm:top-20">
+    <ul class="container-x flex gap-2 overflow-x-auto py-3">
+      {categories.map((c) => (<li class="shrink-0"><a class="inline-flex min-h-11 items-center rounded-full border border-sand-deep px-5 no-underline hover:bg-sand" href={`#${c.id}`}>{c.data.title}</a></li>))}
+    </ul>
+  </nav>
+
+  {categories.map((c, i) => (
+    <section id={c.id} class:list={['section', i % 2 === 1 && 'bg-sand']} aria-labelledby={`${c.id}-h`}>
+      <div class="container-x grid items-start gap-12 lg:grid-cols-2">
+        <Img slot={c.data.image} alt={c.data.imageAlt} class:list={['reveal rounded-[2rem] shadow-[var(--shadow-soft)]', i % 2 === 1 && 'lg:order-2']} aspect="aspect-[4/5]" sizes="(min-width:1024px) 40vw, 100vw" widths={[480, 768, 960]} />
+        <div class="reveal">
+          <p class="eyebrow mb-3">0{i + 1}</p>
+          <h2 id={`${c.id}-h`}>{c.data.title}</h2>
+          <p class="lead mt-4">{c.data.blurb}</p>
+          <ul class="mt-8 divide-y divide-sand-deep border-y border-sand-deep">
+            {c.data.items.map((it) => (
+              <li class="flex items-start justify-between gap-6 py-5">
+                <div>
+                  <h3 class="!text-2xl">{it.name}</h3>
+                  <p class="mt-1 text-taupe-dark">{it.description}</p>
+                </div>
+                <span class="shrink-0 pt-1 text-sm font-medium text-glass-deep">{it.price ?? 'Call for pricing'}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8"><Button href={site.phone.href} variant="secondary">Call to schedule</Button></div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <SectionHeading eyebrow="Good to know" title="Questions, answered" />
+      <div class="reveal"><Faq items={faqs} /></div>
+    </div>
+  </section>
+</Layout>

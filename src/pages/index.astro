@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Img from '@/components/Img.astro';
+import Button from '@/components/Button.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import StylistCard from '@/components/StylistCard.astro';
+import BridalBanner from '@/components/BridalBanner.astro';
+import ReviewsStrip from '@/components/ReviewsStrip.astro';
+import JoinTeamCallout from '@/components/JoinTeamCallout.astro';
+import VisitBlock from '@/components/VisitBlock.astro';
+import { site } from '@/config/site';
+
+export const prerender = true;
+
+const seo = site.seo.pages.home;
+const stylists = (await getCollection('stylists')).sort((a, b) => a.data.order - b.data.order);
+const categories = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const featured = ['color', 'hair', 'bridal'].map((id) => categories.find((c) => c.id === id)!).filter(Boolean);
+const more = categories.filter((c) => !['color', 'hair', 'bridal'].includes(c.id));
+---
+<Layout title={seo.title} description={seo.description}>
+  <!-- HERO -->
+  <section class="on-dark relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden text-ivory sm:min-h-[min(46rem,calc(100svh-5rem))]">
+    <Img slot="hero" alt="" priority class="hero-drift absolute inset-0 -z-20" sizes="100vw" widths={[640, 1024, 1440, 1920]} />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/20"></div>
+    <div class="container-x w-full pb-16 pt-32 sm:pb-24">
+      <p class="eyebrow mb-5">Ocean Isle Beach, NC · Since {site.established}</p>
+      <h1 class="max-w-4xl !text-ivory">Hair that looks like you, on your best day.</h1>
+      <p class="mt-6 max-w-xl text-xl text-ivory/90">Expert color, thoughtful cuts and bridal styling from a family-friendly team that listens first.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href={site.phone.href} variant="light" data-call="hero">Call {site.phone.display}</Button>
+        <Button href="/contact#message" variant="outline-light">Send a Message</Button>
+      </div>
+      <p class="mt-5 text-sm text-ivory/75">Appointments are scheduled by phone. No online booking, just a real conversation.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="reveal order-2 lg:order-1">
+        <p class="eyebrow mb-4">Welcome to Hi-Lites</p>
+        <h2>A neighborhood salon with a boutique touch.</h2>
+        <div class="prose-salon mt-6 text-lg">
+          <p>Since {site.established}, Hi-Lites has been the place Ocean Isle Beach and the surrounding Brunswick County towns trust with their hair. Some of our clients have been sitting in our chairs for more than fifteen years.</p>
+          <p>We take time to listen, we stay current with techniques, and we keep the space clean, calm and welcoming. Fair prices for careful work, and a team that feels like family.</p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/about" variant="secondary">Our story</Button>
+          <Button href="/services" variant="secondary">View services</Button>
+        </div>
+      </div>
+      <Img slot="intro" alt="" class="reveal order-1 aspect-[4/5] rounded-[2rem] shadow-[var(--shadow-soft)] lg:order-2" sizes="(min-width:1024px) 40vw, 100vw" widths={[480, 768, 960]} />
+    </div>
+  </section>
+
+  <!-- FEATURED SERVICES -->
+  <section class="section bg-sand" aria-labelledby="services-h">
+    <div class="container-x">
+      <SectionHeading eyebrow="Services" title="Color is our specialty. Care is our habit." />
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+        {featured.map((c, i) => (
+          <a href={`/services#${c.id}`} class="group reveal block no-underline" style={`--d:${i * 100}ms`}>
+            <div class="img-zoom overflow-hidden rounded-[1.75rem] shadow-[var(--shadow-soft)]">
+              <Img slot={c.data.image} alt={c.data.imageAlt} aspect="aspect-[4/5]" sizes="(min-width:768px) 30vw, 100vw" widths={[480, 720, 960]} />
+            </div>
+            <h3 class="mt-6">{c.data.title}</h3>
+            <p class="mt-2 text-taupe-dark">{c.data.blurb}</p>
+            <span class="link-u mt-3 inline-block text-sm font-medium text-glass-deep">Explore {c.data.title.toLowerCase()} <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="reveal mt-12 text-lg text-taupe-dark">
+        Also: {more.map((c, i) => (<><a class="link-u font-medium" href={`/services#${c.id}`}>{c.data.title}</a>{i < more.length - 1 ? ' · ' : '.'}</>))}
+        <a class="btn btn-primary ml-2" href="/services">All services</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- STYLISTS -->
+  <section class="section" aria-labelledby="team-h">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading eyebrow="The team" title="Meet the stylists" intro="Four stylists, one standard: listen carefully and do beautiful work." />
+        <a class="reveal btn btn-secondary" href="/stylists">Meet everyone</a>
+      </div>
+      <div class="mt-14 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {stylists.map((s, i) => (
+          <StylistCard slug={s.id} name={s.data.name} title={s.data.title} photo={s.data.photo} photoAlt={s.data.photoAlt} specialties={s.data.specialties} placeholder={s.data.placeholder} delay={i * 90} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BridalBanner />
+  <ReviewsStrip />
+  <JoinTeamCallout />
+  <VisitBlock />
+</Layout>

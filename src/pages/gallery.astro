@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Img from '@/components/Img.astro';
+import Button from '@/components/Button.astro';
+import { resolveImage } from '@/lib/images';
+import { site } from '@/config/site';
+
+export const prerender = true;
+const seo = site.seo.pages.gallery;
+const entries = (await getCollection('gallery')).map((e) => e.data);
+const items = await Promise.all(
+  entries.map(async (e) => {
+    const { image } = resolveImage(e.image);
+    const full = await getImage({ src: image, width: Math.min(1600, image.width) });
+    return { ...e, full: full.src };
+  }),
+);
+const categories = ['All', 'Cut', 'Color', 'Bridal', 'Nails'];
+---
+<Layout title={seo.title} description={seo.description}>
+  <PageHero eyebrow="Gallery" title="A look at our work." intro="Color, cuts, bridal styling and nails. Real photos of real clients are coming soon." />
+  <section class="section" data-gallery>
+    <div class="container-x">
+      <div role="group" aria-label="Filter gallery" class="mb-10 flex flex-wrap gap-2">
+        {categories.map((c, i) => (
+          <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}
+            class="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 text-[0.95rem] transition-colors hover:bg-sand aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-ivory">{c}</button>
+        ))}
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-count></p>
+      <ul class="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
+        {items.map((it, i) => (
+          <li class="break-inside-avoid" data-cat={it.category}>
+            <button type="button" class="img-zoom group relative block w-full overflow-hidden rounded-2xl shadow-[var(--shadow-soft)]" data-open={i} data-full={it.full} data-alt={it.alt} data-category={it.category} aria-label={`Open photo: ${it.alt}`}>
+              <Img slot={it.image} alt={it.alt} imgClass="!h-auto" sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" widths={[400, 640, 900]} />
+              <span class="absolute bottom-3 left-3 rounded-full bg-ivory/90 px-3 py-1 text-xs font-medium tracking-wide text-ink">{it.category}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-12 text-lg text-taupe-dark">Like what you see? <a class="link-u font-medium text-glass-deep" href={site.phone.href}>Call {site.phone.display}</a> to talk about your look.</p>
+    </div>
+
+    <dialog class="m-auto max-h-[94svh] w-[min(96vw,64rem)] overflow-hidden rounded-2xl border-0 bg-ink p-0 text-ivory backdrop:bg-ink/80 backdrop:backdrop-blur-sm" aria-label="Photo viewer" data-lightbox>
+      <div class="relative flex max-h-[94svh] flex-col">
+        <div class="flex min-h-0 flex-1 items-center justify-center bg-ink">
+          <img alt="" class="max-h-[76svh] w-auto max-w-full object-contain" data-lb-img />
+        </div>
+        <div class="flex items-center justify-between gap-4 px-5 py-4">
+          <p class="text-sm text-ivory/85" data-lb-caption></p>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-outline-light !min-h-11 !px-4" data-lb-prev aria-label="Previous photo">←</button>
+            <button type="button" class="btn btn-outline-light !min-h-11 !px-4" data-lb-next aria-label="Next photo">→</button>
+            <button type="button" class="btn btn-light !min-h-11 !px-5" data-lb-close>Close</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </section>
+</Layout>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const lis = Array.from(root.querySelectorAll<HTMLElement>('li[data-cat]'));
+  const filters = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const count = root.querySelector<HTMLElement>('[data-count]')!;
+  filters.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    lis.forEach((li) => { const show = f === 'All' || li.dataset.cat === f; li.hidden = !show; if (show) n++; });
+    count.textContent = `Showing ${n} photo${n === 1 ? '' : 's'}${f === 'All' ? '' : ' in ' + f}`;
+  }));
+
+  const dlg = root.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const cap = dlg.querySelector<HTMLElement>('[data-lb-caption]')!;
+  let idx = 0;
+  const visible = () => lis.filter((li) => !li.hidden).map((li) => li.querySelector<HTMLButtonElement>('[data-open]')!);
+  const show = (list: HTMLButtonElement[], i: number) => {
+    idx = (i + list.length) % list.length;
+    const b = list[idx];
+    img.src = b.dataset.full!; img.alt = b.dataset.alt!;
+    cap.textContent = `${b.dataset.category}: ${b.dataset.alt}  (${idx + 1} of ${list.length})`;
+  };
+  root.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-open]');
+    if (!b) return;
+    const list = visible();
+    show(list, list.indexOf(b));
+    dlg.showModal();
+  });
+  dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+  dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(visible(), idx - 1));
+  dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(visible(), idx + 1));
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(visible(), idx - 1);
+    if (e.key === 'ArrowRight') show(visible(), idx + 1);
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

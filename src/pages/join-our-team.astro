@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import InquiryForm from '@/components/InquiryForm.astro';
+import PlaceholderBadge from '@/components/PlaceholderBadge.astro';
+import Button from '@/components/Button.astro';
+import { site } from '@/config/site';
+
+export const prerender = true;
+if (!site.showJoinTeam) return Astro.rewrite('/404');
+const seo = site.seo.pages.join;
+
+const paths = [
+  {
+    id: 'commission',
+    title: 'Commission Stylist',
+    tag: 'Join the salon team',
+    fit: 'Best for stylists who want to focus on the craft and grow within an established salon brand and client base.',
+    provides: ['Established clientele and salon brand [placeholder]', 'Shared supplies and products [placeholder]', 'Front-desk and phone scheduling by the salon [placeholder]', 'A supportive, team-oriented crew [placeholder]'],
+    next: 'Call us to talk through how it works and arrange a visit.',
+  },
+  {
+    id: 'booth',
+    title: 'Booth Rental',
+    tag: 'Run your own business',
+    fit: 'Best for independent stylists with their own book who want a polished, well-located space and the freedom to run things their way.',
+    provides: ['Your own station in a clean, welcoming salon [placeholder]', 'Prime Sunset Commons location with parking [placeholder]', 'Utilities and shared amenities [placeholder]', 'Your own schedule, prices and clients [placeholder]'],
+    next: 'Call us to discuss what is included and see the space.',
+  },
+];
+const why = [
+  ['Established in 2011', 'More than a decade of steady, loyal business in Ocean Isle Beach.'],
+  ['Loyal, long-term clientele', 'Clients who stay for years, and who refer their families and friends.'],
+  ['Team-oriented', 'A small crew that shares knowledge and has each other’s backs.'],
+  ['A clean, welcoming space', 'A calm salon you will be proud to bring clients into.'],
+  ['Sunset Commons location', 'Easy to find, with parking right outside.'],
+  ['Wedding and seasonal business', 'Ocean Isle Beach brings bridal parties, snowbirds and summer visitors.'],
+];
+---
+<Layout title={seo.title} description={seo.description}>
+  <PageHero eyebrow="Join our team" title="Two chairs are open at Hi-Lites." intro="We are open to commission stylists and booth renters. Choose the path that fits how you want to work." image="join-team" imageAlt="Placeholder image for the salon workspace">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button href={site.phone.href}>Call to discuss terms</Button>
+      <Button href="#inquiry" variant="secondary">Send an inquiry</Button>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading eyebrow="Two ways to work with us" title="Pick your path" />
+      <div class="mt-14 grid gap-8 lg:grid-cols-2">
+        {paths.map((p, i) => (
+          <article id={p.id} class="reveal flex flex-col rounded-[2rem] border border-sand-deep bg-ivory p-8 shadow-[var(--shadow-soft)] sm:p-10" style={`--d:${i * 100}ms`}>
+            <p class="eyebrow">{p.tag} <PlaceholderBadge inline label="Placeholder copy" class="ml-2" /></p>
+            <h3 class="mt-3 !text-4xl">{p.title}</h3>
+            <h4 class="eyebrow mt-8 mb-2 font-sans !text-[0.78rem]">Who it fits</h4>
+            <p class="text-taupe-dark">{p.fit}</p>
+            <h4 class="eyebrow mt-8 mb-2 font-sans !text-[0.78rem]">What the salon provides</h4>
+            <ul class="space-y-2 text-taupe-dark">
+              {p.provides.map((x) => (<li class="flex gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-glass-deep"></span>{x}</li>))}
+            </ul>
+            <div class="mt-8 rounded-xl bg-sand px-5 py-4">
+              <p class="font-medium text-ink">Terms: Call to discuss terms</p>
+            </div>
+            <p class="mt-6 text-taupe-dark"><strong class="font-medium text-ink">Next step:</strong> {p.next}</p>
+            <div class="mt-auto flex flex-wrap gap-3 pt-8">
+              <Button href={site.phone.href}>Call {site.phone.display}</Button>
+              <Button href={`#inquiry`} variant="secondary">Inquire</Button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand">
+    <div class="container-x">
+      <SectionHeading eyebrow="Why Hi-Lites" title="A good place to build your book">
+        <p class="mt-4"><PlaceholderBadge inline label="Placeholder until the owner confirms" /></p>
+      </SectionHeading>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {why.map(([t, d], i) => (
+          <li class="reveal rounded-2xl bg-ivory p-7" style={`--d:${(i % 3) * 80}ms`}><h3 class="!text-2xl">{t}</h3><p class="mt-2 text-taupe-dark">{d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="inquiry">
+    <div class="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading eyebrow="Get in touch" title="Tell us about yourself" intro="A few quick details help us have a better first conversation. Your inquiry goes directly to the salon owner." />
+      <div class="reveal rounded-[2rem] bg-sand p-6 sm:p-10"><InquiryForm type="join" /></div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import StylistCard from '@/components/StylistCard.astro';
+import JoinTeamCallout from '@/components/JoinTeamCallout.astro';
+import Button from '@/components/Button.astro';
+import { site } from '@/config/site';
+
+export const prerender = true;
+const seo = site.seo.pages.stylists;
+const stylists = (await getCollection('stylists')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title={seo.title} description={seo.description}>
+  <PageHero eyebrow="The team" title="People who listen, then do beautiful work." intro="Every stylist at Hi-Lites starts with a conversation about your hair, your lifestyle and what you want to feel when you walk out." />
+  <section class="section">
+    <div class="container-x">
+      <div class="grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        {stylists.map((s, i) => (
+          <StylistCard slug={s.id} name={s.data.name} title={s.data.title} photo={s.data.photo} photoAlt={s.data.photoAlt} specialties={s.data.specialties} placeholder={s.data.placeholder} delay={i * 90} />
+        ))}
+      </div>
+      <p class="reveal mt-16 text-lg text-taupe-dark">Not sure who to book with? <a class="link-u font-medium text-glass-deep" href={site.phone.href}>Call {site.phone.display}</a> and tell us what you are looking for. We will match you with the right stylist.</p>
+    </div>
+  </section>
+  <JoinTeamCallout />
+</Layout>

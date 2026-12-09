@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Img from '@/components/Img.astro';
+import Button from '@/components/Button.astro';
+import PlaceholderBadge from '@/components/PlaceholderBadge.astro';
+import { site, absoluteUrl } from '@/config/site';
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const all = await getCollection('stylists');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: d.name, jobTitle: d.title.replace(/\s*\(placeholder title\)/i, ''),
+  worksFor: { '@id': absoluteUrl('/#salon') }, url: absoluteUrl(`/stylists/${entry.id}`),
+};
+---
+<Layout title={`${d.name}: ${d.specialty}`} description={`Meet ${d.name} at Hi-Lites Salon in Ocean Isle Beach, NC. ${d.specialty}. Call ${site.phone.display}.`} jsonLd={[person]}>
+  <section class="section">
+    <div class="container-x">
+      <a href="/stylists" class="link-u mb-10 inline-block text-sm text-taupe-dark">← All stylists</a>
+      <div class="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div class="relative">
+          <Img slot={d.photo} alt={d.photoAlt || `Portrait of ${d.name}`} priority aspect="aspect-[4/5]" class="rounded-[2rem] shadow-[var(--shadow-soft)]" sizes="(min-width:1024px) 40vw, 100vw" widths={[480, 768, 960]} badge={false} />
+          {d.placeholder && <PlaceholderBadge label="Placeholder bio and photo" />}
+        </div>
+        <div class="reveal">
+          <p class="eyebrow mb-3">{d.title}</p>
+          <h1 class="!text-[clamp(2.75rem,6vw,4.5rem)]">{d.name}</h1>
+          <p class="lead mt-4">{d.specialty}</p>
+          <div class="prose-salon mt-8 text-lg"><Content /></div>
+          <dl class="mt-10 grid gap-6 border-t border-sand-deep pt-8 sm:grid-cols-2">
+            <div><dt class="eyebrow mb-1">Specialty</dt><dd>{d.specialties.join(' · ')}</dd></div>
+            <div><dt class="eyebrow mb-1">Experience</dt><dd>{d.experience}</dd></div>
+            <div class="sm:col-span-2"><dt class="eyebrow mb-1">Philosophy</dt><dd class="font-serif text-2xl leading-snug">&ldquo;{d.philosophy}&rdquo;</dd></div>
+            <div class="sm:col-span-2">
+              <dt class="eyebrow mb-2">Ask me about</dt>
+              <dd><ul class="flex flex-wrap gap-2">{d.askMeAbout.map((a) => (<li class="rounded-full bg-glass-soft px-4 py-1.5 text-sm text-ink">{a}</li>))}</ul></dd>
+            </div>
+          </dl>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <Button href={site.phone.href}>Call to see {d.name}</Button>
+            <Button href="/contact#message" variant="secondary">Send a Message</Button>
+          </div>
+          <p class="mt-4 text-sm text-taupe-dark">We schedule by phone. Ask for {d.name} when you call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

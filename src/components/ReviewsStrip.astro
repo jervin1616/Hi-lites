@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '@/config/site';
+import ReviewCard from './ReviewCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import StarRating from './StarRating.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+interface Props { limit?: number; showAll?: boolean }
+const { limit = 3, showAll = false } = Astro.props;
+const all = (await getCollection('reviews')).map((r) => r.data);
+const reviews = showAll ? all : all.slice(0, limit);
+---
+<section class="section bg-sand" aria-labelledby="reviews-h">
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading eyebrow="Kind words" title="Clients who stay for years" intro="Some of our clients have been with us for 15 years or more. Here is what people say." />
+      {site.rating && (
+        <p class="reveal text-taupe-dark"><StarRating rating={site.rating.value} /> <span class="ml-2 font-medium text-ink">{site.rating.value}</span> from {site.rating.count}+ reviews</p>
+      )}
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {reviews.map((r, i) => (<div class="reveal" style={`--d:${i * 90}ms`}><ReviewCard {...r} /></div>))}
+    </div>
+    <p class="reveal mt-10">
+      {site.googleReviewsUrl ? (
+        <a class="btn btn-secondary" href={site.googleReviewsUrl} rel="noopener" target="_blank">Read more reviews on Google<span class="sr-only"> (opens in a new tab)</span></a>
+      ) : (
+        <span class="text-taupe-dark">Read more reviews on Google <PlaceholderBadge inline label="Link TODO" /></span>
+      )}
+    </p>
+  </div>
+</section>
