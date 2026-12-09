@@ -1,4 +1,4 @@
-// Generates abstract, people-free SVG placeholders into src/assets/placeholders.
+// Generates plain, clearly-labelled SVG placeholders into src/assets/placeholders.
 // Run: node scripts/generate-placeholders.mjs
 // Real photos: drop a file with the SAME BASE NAME (e.g. hero.jpg) next to the .svg. Raster beats SVG automatically.
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -6,114 +6,69 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 const OUT = new URL('../src/assets/placeholders/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
-const palettes = {
-  // Brand-matched: black, metallic gold, cream, and the rose/berry of the salon's wallpaper.
-  noir: ['#1b1918', '#2c2523', '#43303a', '#7a3a4f', '#c9a24b'],
-  rose: ['#f3e4e6', '#e6c4cc', '#c9798f', '#8c3b52', '#4a1f2c'],
-  gold: ['#f7efdd', '#ebd9ac', '#d9b96a', '#b8913e', '#7a5c1b'],
-  cream: ['#f7f2e9', '#e9dfcc', '#d3c3a6', '#a99373', '#6e5b45'],
-  blush: ['#fbf1f1', '#f3d9dd', '#e4b4be', '#c98699', '#9a5468'],
-  charcoal: ['#232120', '#35302d', '#4a403b', '#7a6a58', '#c9a24b'],
-};
+const LIGHT = { bg: '#e4dccb', fg: '#5c5046', line: '#c9bda4' };
+const DARK = { bg: '#2a2623', fg: '#f6e4b4', line: '#5a5047' };
 
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-
-function wave(w, y, amp, freq, phase, fill, h) {
-  const pts = [];
-  for (let x = 0; x <= w; x += w / 48) {
-    pts.push(`${x.toFixed(1)},${(y + Math.sin((x / w) * Math.PI * 2 * freq + phase) * amp).toFixed(1)}`);
-  }
-  return `<path d="M0,${h} L${pts.join(' L')} L${w},${h} Z" fill="${fill}"/>`;
-}
-
-const motifs = {
-  waves(w, h, p) {
-    let s = `<rect width="${w}" height="${h}" fill="${p[0]}"/>`;
-    s += `<circle cx="${w * 0.7}" cy="${h * 0.34}" r="${Math.min(w, h) * 0.14}" fill="${p[1]}"/>`;
-    for (let i = 0; i < 5; i++) {
-      s += wave(w, h * (0.5 + i * 0.1), h * 0.025, 1.4 + i * 0.35, rnd() * 6, p[Math.min(i + 1, 4)], h);
-    }
-    return s;
-  },
-  dunes(w, h, p) {
-    let s = `<rect width="${w}" height="${h}" fill="${p[0]}"/>`;
-    s += `<circle cx="${w * 0.3}" cy="${h * 0.3}" r="${Math.min(w, h) * 0.1}" fill="${p[1]}"/>`;
-    for (let i = 0; i < 4; i++) {
-      s += wave(w, h * (0.52 + i * 0.12), h * 0.05, 0.7 + i * 0.2, rnd() * 6, p[i + 1], h);
-    }
-    return s;
-  },
-  arches(w, h, p) {
-    let s = `<rect width="${w}" height="${h}" fill="${p[0]}"/>`;
-    const n = 3, aw = w / (n + 1), gap = aw / (n + 1);
-    for (let i = 0; i < n; i++) {
-      const x = gap + i * (aw + gap), top = h * (0.2 + i * 0.05);
-      s += `<path d="M${x},${h} V${top + aw / 2} A${aw / 2},${aw / 2} 0 0 1 ${x + aw},${top + aw / 2} V${h} Z" fill="${p[i + 1]}"/>`;
-    }
-    return s;
-  },
-  shell(w, h, p) {
-    const cx = w / 2, cy = h * 0.62, r = Math.min(w, h) * 0.42;
-    let s = `<rect width="${w}" height="${h}" fill="${p[0]}"/>`;
-    for (let i = 0; i < 7; i++) {
-      const a = Math.PI + (i / 6) * Math.PI;
-      s += `<path d="M${cx},${cy} L${cx + Math.cos(a) * r},${cy + Math.sin(a) * r} A${r},${r} 0 0 1 ${cx + Math.cos(a + Math.PI / 6) * r},${cy + Math.sin(a + Math.PI / 6) * r} Z" fill="${p[1 + (i % 3)]}" opacity="${0.55 + (i % 2) * 0.35}"/>`;
-    }
-    s += `<rect x="${cx - r * 0.18}" y="${cy}" width="${r * 0.36}" height="${r * 0.25}" rx="${r * 0.1}" fill="${p[4]}" opacity=".8"/>`;
-    return s;
-  },
-  leaves(w, h, p) {
-    let s = `<rect width="${w}" height="${h}" fill="${p[0]}"/>`;
-    for (let i = 0; i < 9; i++) {
-      const x = w * (0.1 + rnd() * 0.8), y = h * (0.15 + rnd() * 0.7), r = Math.min(w, h) * (0.12 + rnd() * 0.14), a = rnd() * 180;
-      s += `<path transform="rotate(${a} ${x} ${y})" d="M${x},${y - r} C${x + r * 0.6},${y - r * 0.3} ${x + r * 0.6},${y + r * 0.3} ${x},${y + r} C${x - r * 0.6},${y + r * 0.3} ${x - r * 0.6},${y - r * 0.3} ${x},${y - r} Z" fill="${p[1 + (i % 4)]}" opacity="${0.5 + rnd() * 0.4}"/>`;
-    }
-    return s;
-  },
-  circles(w, h, p) {
-    let s = `<rect width="${w}" height="${h}" fill="${p[0]}"/>`;
-    for (let i = 0; i < 4; i++) {
-      s += `<circle cx="${w * (0.25 + i * 0.17)}" cy="${h * (0.4 + (i % 2) * 0.18)}" r="${Math.min(w, h) * (0.22 - i * 0.02)}" fill="${p[1 + i]}" opacity=".72"/>`;
-    }
-    return s;
-  },
-};
-
-// [name, width, height, motif, palette]
+// [name, width, height, dark?, label position, "what photo goes here"]
 const slots = [
-  ['hero', 1920, 1280, 'waves', 'noir'],
-  ['intro', 960, 1200, 'arches', 'gold'],
-  ['about', 960, 1200, 'dunes', 'gold'],
-  ['bridal-banner', 1600, 1067, 'shell', 'noir'],
-  ['join-team', 1600, 1067, 'leaves', 'rose'],
-  ['contact', 1600, 1067, 'waves', 'noir'],
-  ['service-hair', 960, 1200, 'dunes', 'cream'],
-  ['service-color', 960, 1200, 'circles', 'rose'],
-  ['service-bridal', 960, 1200, 'shell', 'gold'],
-  ['service-nails', 960, 1200, 'leaves', 'blush'],
-  ['service-waxing', 960, 1200, 'arches', 'noir'],
-  ['stylist-cheyenne', 960, 1200, 'waves', 'rose'],
-  ['stylist-tracy', 960, 1200, 'arches', 'cream'],
-  ['stylist-maryann', 960, 1200, 'shell', 'gold'],
-  ['stylist-lauren', 960, 1200, 'leaves', 'noir'],
-  ['gallery-01', 900, 1125, 'dunes', 'cream'],
-  ['gallery-02', 1200, 800, 'waves', 'noir'],
-  ['gallery-03', 900, 900, 'circles', 'rose'],
-  ['gallery-04', 900, 1200, 'shell', 'gold'],
-  ['gallery-05', 1200, 800, 'arches', 'charcoal'],
-  ['gallery-06', 900, 900, 'leaves', 'noir'],
-  ['gallery-07', 900, 1125, 'waves', 'rose'],
-  ['gallery-08', 1200, 800, 'dunes', 'gold'],
-  ['gallery-09', 900, 1200, 'circles', 'cream'],
-  ['gallery-10', 900, 900, 'arches', 'rose'],
-  ['gallery-11', 900, 1125, 'leaves', 'charcoal'],
-  ['gallery-12', 1200, 800, 'shell', 'noir'],
+  ['hero', 1920, 1280, true, 'top-right', 'Wide shot of the salon interior or storefront. Keep the left side calm for the headline.'],
+  ['intro', 960, 1200, false, 'center', 'Salon detail: a styling chair, products, or window light.'],
+  ['about', 960, 1200, false, 'center', 'The team together, or the storefront at Sunset Commons.'],
+  ['bridal-banner', 1600, 1067, true, 'top-right', 'Bridal updo or a wedding-day moment. Soft focus works well.'],
+  ['join-team', 1600, 1067, false, 'center', 'An empty styling station, clean and ready for a new stylist.'],
+  ['contact', 1600, 1067, false, 'center', 'The storefront or entrance.'],
+  ['service-hair', 960, 1200, false, 'center', 'A finished cut and style.'],
+  ['service-color', 960, 1200, false, 'center', 'A balayage or highlights result.'],
+  ['service-bridal', 960, 1200, false, 'center', 'Bridal hair detail, such as an updo.'],
+  ['service-nails', 960, 1200, false, 'center', 'A manicure or gel polish close-up.'],
+  ['service-waxing', 960, 1200, false, 'center', 'A calm treatment room detail. No people needed.'],
+  ['stylist-cheyenne', 960, 1200, false, 'center', 'Portrait of Cheyenne (with her permission).'],
+  ['stylist-tracy', 960, 1200, false, 'center', 'Portrait of Tracy (with her permission).'],
+  ['stylist-maryann', 960, 1200, false, 'center', 'Portrait of Maryann (with her permission).'],
+  ['stylist-lauren', 960, 1200, false, 'center', 'Portrait of Lauren (with her permission).'],
+  ['gallery-01', 900, 1125, false, 'center', 'Cut. A finished haircut.'],
+  ['gallery-02', 1200, 800, false, 'center', 'Color. Balayage or highlights.'],
+  ['gallery-03', 900, 900, false, 'center', 'Bridal. Wedding hair.'],
+  ['gallery-04', 900, 1200, false, 'center', 'Nails. A manicure.'],
+  ['gallery-05', 1200, 800, false, 'center', 'Color. A before and after, or a result.'],
+  ['gallery-06', 900, 900, false, 'center', 'Cut. Cut and style.'],
+  ['gallery-07', 900, 1125, false, 'center', 'Bridal. A wedding-party style.'],
+  ['gallery-08', 1200, 800, false, 'center', 'Nails. Gel polish.'],
+  ['gallery-09', 900, 1200, false, 'center', 'Color. Highlights.'],
+  ['gallery-10', 900, 900, false, 'center', "Cut. A men's cut."],
+  ['gallery-11', 900, 1125, false, 'center', 'Bridal. An updo.'],
+  ['gallery-12', 1200, 800, false, 'center', 'Nails. A pedicure.'],
 ];
 
-for (const [name, w, h, motif, pal] of slots) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${motifs[motif](w, h, palettes[pal])}</svg>\n`;
+// Wrap a sentence into lines of roughly `max` characters.
+function wrap(text, max) {
+  const out = []; let line = '';
+  for (const word of text.split(' ')) {
+    if ((line + ' ' + word).trim().length > max) { out.push(line); line = word; } else line = (line + ' ' + word).trim();
+  }
+  if (line) out.push(line);
+  return out;
+}
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+for (const [name, w, h, dark = false, pos = 'center', desc = ''] of slots) {
+  const c = dark ? DARK : LIGHT;
+  // Full-bleed backgrounds (hero/banner) get a smaller label in the right half so it clears the headline and survives cropping.
+  const bg = pos === 'top-right';
+  const big = Math.round(Math.min(w, h) * (bg ? 0.05 : 0.085));
+  const small = Math.round(Math.min(w, h) * (bg ? 0.022 : 0.035));
+  const cx = bg ? w * 0.78 : w / 2;
+  const cy = bg ? h * 0.4 : h / 2;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">` +
+    `<rect width="${w}" height="${h}" fill="${c.bg}"/>` +
+    `<rect x="${w * 0.03}" y="${h * 0.03}" width="${w * 0.94}" height="${h * 0.94}" fill="none" stroke="${c.line}" stroke-width="${Math.max(2, w * 0.003)}" stroke-dasharray="${w * 0.02} ${w * 0.015}"/>` +
+    `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${big}" letter-spacing="${big * 0.18}" fill="${c.fg}">PLACEHOLDER</text>` +
+    `<text x="${cx}" y="${cy + big * 1.1}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${small}" letter-spacing="${small * 0.12}" fill="${c.fg}" opacity=".75">${name} · ${w}×${h}</text>` +
+    wrap(desc, Math.round(((bg ? w * 0.36 : w * 0.8)) / (small * 0.55)))
+      .map((l, i) => `<text x="${cx}" y="${cy + big * 2.3 + i * small * 1.5}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(small * 1.15)}" fill="${c.fg}">${esc(l)}</text>`)
+      .join('') +
+    `</svg>\n`;
   writeFileSync(new URL(`${name}.svg`, OUT), svg);
 }
 console.log(`wrote ${slots.length} placeholders`);
-console.log(JSON.stringify(slots.map(([n, w, h]) => ({ n, w, h }))));

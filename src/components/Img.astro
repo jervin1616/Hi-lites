@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { resolveImage } from '@/lib/images';
-import PlaceholderBadge from './PlaceholderBadge.astro';
 
 interface Props {
   slot: string;
@@ -31,5 +30,5 @@ const { image, placeholder } = resolveImage(slot);
     fetchpriority={priority ? 'high' : 'auto'}
     class:list={['h-full w-full object-cover', imgClass]}
   />
-  {placeholder && badge && !fill && <PlaceholderBadge />}
+  
 </div>

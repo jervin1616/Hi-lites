@@ -4,7 +4,7 @@ Every image on the site is a **slot**: a file in `src/assets/placeholders/` name
 
 **To swap in a real photo, add a file with the same base name** (e.g. `hero.jpg` next to `hero.svg`). A raster file (`jpg`, `jpeg`, `png`, `webp`, `avif`) automatically wins over the generated `.svg`, the `PLACEHOLDER` badge for that slot disappears, and Astro generates responsive, lazy-loaded sizes at build time. You can delete the old `.svg` afterwards. No code changes needed.
 
-Regenerate the abstract placeholders any time with `node scripts/generate-placeholders.mjs`.
+The generated placeholders are plain tiles that say PLACEHOLDER, the slot name, the size, and what photo belongs there. Regenerate them any time with `node scripts/generate-placeholders.mjs` (edit the descriptions in that file).
 
 ## Brand look (taken from the salon's hiring flyer and interior photos)
 Black walls and chairs, white fixtures, metallic gold, cream, plus a rose/berry floral wallpaper accent and a pink velvet chair. The site uses black + gold + cream, with gold brush-script accents. **Ask the owner for the original, full-resolution files** of the storefront and the three interior shots used on the flyer (do not crop them out of the flyer, they will be low quality) and for the **vector logo** (the header/footer wordmark in `src/components/Logo.astro` is only a text approximation). Good first picks: storefront for `about`, the long interior shot for `hero`, the pink chair / wallpaper corner for `join-team`.
