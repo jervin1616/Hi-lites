@@ -29,6 +29,7 @@ Node 22+. `.dev.vars` defaults to Cloudflare's always-passing **test** Turnstile
 | `GOOGLE_PLACE_ID`, `ENABLE_GOOGLE_REVIEWS` | var (optional) | `wrangler.jsonc` | Live reviews feed |
 | `PUBLIC_SITE_URL` | **build** var | Cloudflare build settings | Canonical URLs, sitemap, schema |
 | `PUBLIC_TURNSTILE_SITE_KEY` | **build** var | Cloudflare build settings | Public Turnstile site key (not secret) |
+| `PUBLIC_ALLOW_INDEXING` | **build** var | Cloudflare build settings | Search engines are **blocked by default** (noindex + `robots.txt` Disallow). Set to `true` only at launch |
 | `PUBLIC_SHOW_PLACEHOLDERS` | **build** var | Cloudflare build settings | `false` strips every PLACEHOLDER badge at once |
 
 Secrets are never committed. Variables in `wrangler.jsonc` are not secret (email addresses are fine).

@@ -61,7 +61,7 @@ const schemas = [salonSchema, ...jsonLd];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || !site.allowIndexing) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#151413" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

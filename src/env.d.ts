@@ -21,6 +21,7 @@ declare namespace Cloudflare {
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
   readonly PUBLIC_SHOW_PLACEHOLDERS?: string;
+  readonly PUBLIC_ALLOW_INDEXING?: string;
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
 }
 

@@ -69,6 +69,12 @@ export const site = {
    */
   googleReviewsFeed: false,
 
+  /**
+   * Search engines are BLOCKED unless PUBLIC_ALLOW_INDEXING=true is set at build time.
+   * Keeps the preview/staging site (and its placeholders) out of Google. Flip it on at launch.
+   */
+  allowIndexing: env.PUBLIC_ALLOW_INDEXING === 'true',
+
   /** Dev-only PLACEHOLDER badges. Set PUBLIC_SHOW_PLACEHOLDERS=false to strip every one at once. */
   showPlaceholderBadges: env.PUBLIC_SHOW_PLACEHOLDERS !== 'false',
 
