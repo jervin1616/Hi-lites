@@ -1,0 +1,111 @@
+---
+import { site } from '@/config/site';
+import { SPECIALTIES, ARRANGEMENTS } from '@/lib/forms';
+interface Props { type: 'message' | 'bridal' | 'join'; id?: string; submitLabel?: string; class?: string }
+const { type, id = `form-${type}`, class: cls = '' } = Astro.props;
+const submitLabel = Astro.props.submitLabel ?? (type === 'join' ? 'Send inquiry' : 'Send message');
+const today = new Date().toISOString().slice(0, 10);
+const notice =
+  type === 'join'
+    ? 'This is an inquiry, not an application. We will call or email you to talk through next steps. We do not discuss terms in writing.'
+    : 'This is not a booking. We schedule appointments by phone. Send us a message and we will call you back to find a time.';
+---
+<form id={id} method="post" action="/api/contact" novalidate data-inquiry class:list={['space-y-5', cls]} aria-describedby={`${id}-notice`}>
+  <p id={`${id}-notice`} class="rounded-xl border border-glass-deep/30 bg-glass-soft/60 px-4 py-3 text-[0.95rem] text-ink">
+    <strong class="font-medium">{notice.split('. ')[0]}.</strong> {notice.split('. ').slice(1).join('. ')}
+  </p>
+  <input type="hidden" name="formType" value={type} />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class="field-label" for={`${id}-name`}>Name <span class="text-taupe-dark">(required)</span></label>
+      <input class="field" id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="100" />
+      <p class="field-error" data-error-for="name" hidden></p>
+    </div>
+    <div>
+      <label class="field-label" for={`${id}-phone`}>Phone <span class="text-taupe-dark">(required)</span></label>
+      <input class="field" id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" />
+      <p class="field-error" data-error-for="phone" hidden></p>
+    </div>
+  </div>
+
+  <div>
+    <label class="field-label" for={`${id}-email`}>Email {type === 'join' ? <span class="text-taupe-dark">(required)</span> : <span class="text-taupe-dark">(optional)</span>}</label>
+    <input class="field" id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="150" required={type === 'join'} />
+    <p class="field-error" data-error-for="email" hidden></p>
+  </div>
+
+  {type === 'bridal' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label class="field-label" for={`${id}-date`}>Event date <span class="text-taupe-dark">(required)</span></label>
+        <input class="field" id={`${id}-date`} name="eventDate" type="date" min={today} required />
+        <p class="field-error" data-error-for="eventDate" hidden></p>
+      </div>
+      <div>
+        <label class="field-label" for={`${id}-party`}>Party size <span class="text-taupe-dark">(required)</span></label>
+        <input class="field" id={`${id}-party`} name="partySize" type="number" inputmode="numeric" min="1" max="50" required />
+        <p class="field-error" data-error-for="partySize" hidden></p>
+      </div>
+    </div>
+  )}
+
+  {type === 'join' && (
+    <>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="field-label" for={`${id}-lt`}>License type <span class="text-taupe-dark">(required)</span></label>
+          <input class="field" id={`${id}-lt`} name="licenseType" type="text" placeholder="e.g. NC Cosmetologist" required maxlength="80" />
+          <p class="field-error" data-error-for="licenseType" hidden></p>
+        </div>
+        <div>
+          <label class="field-label" for={`${id}-ln`}>NC license number <span class="text-taupe-dark">(required)</span></label>
+          <input class="field" id={`${id}-ln`} name="licenseNumber" type="text" required maxlength="40" />
+          <p class="field-error" data-error-for="licenseNumber" hidden></p>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for={`${id}-yrs`}>Years of experience <span class="text-taupe-dark">(required)</span></label>
+        <input class="field sm:max-w-[12rem]" id={`${id}-yrs`} name="yearsExperience" type="number" inputmode="numeric" min="0" max="70" required />
+        <p class="field-error" data-error-for="yearsExperience" hidden></p>
+      </div>
+      <fieldset>
+        <legend class="field-label">Specialties</legend>
+        <div class="flex flex-wrap gap-2">
+          {SPECIALTIES.map((s) => (<label class="check"><input type="checkbox" name="specialties" value={s} /> {s}</label>))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="field-label">Preferred arrangement <span class="text-taupe-dark">(required)</span></legend>
+        <div class="flex flex-wrap gap-2">
+          {ARRANGEMENTS.map((s, i) => (<label class="check"><input type="radio" name="arrangement" value={s} required={i === 0} /> {s}</label>))}
+        </div>
+        <p class="field-error" data-error-for="arrangement" hidden></p>
+      </fieldset>
+    </>
+  )}
+
+  <div>
+    <label class="field-label" for={`${id}-msg`}>
+      {type === 'join' ? 'Anything else you would like us to know' : type === 'bridal' ? 'Tell us about your day' : 'How can we help?'}
+      {type === 'join' ? <span class="text-taupe-dark"> (optional)</span> : <span class="text-taupe-dark"> (required)</span>}
+    </label>
+    <textarea class="field" id={`${id}-msg`} name="message" maxlength="4000" required={type !== 'join'}></textarea>
+    <p class="field-error" data-error-for="message" hidden></p>
+  </div>
+
+  <!-- Honeypot: hidden from people and assistive tech. Bots fill it; we then silently drop the message. -->
+  <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+    <label>Leave this field empty <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div data-turnstile data-sitekey={site.turnstileSiteKey} class="min-h-[65px]"></div>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn btn-primary" data-submit>{submitLabel}</button>
+    <p class="text-sm text-taupe-dark">Prefer to talk? <a class="link-u font-medium text-glass-deep" href={site.phone.href}>Call {site.phone.display}</a></p>
+  </div>
+  <p class="text-sm text-taupe-dark" role="status" aria-live="polite" data-status></p>
+  <noscript><p class="text-sm text-taupe-dark">This form needs JavaScript. Please call us at {site.phone.display} instead.</p></noscript>
+</form>
+<script>import '@/scripts/form.ts';</script>

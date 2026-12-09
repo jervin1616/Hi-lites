@@ -1,0 +1,105 @@
+---
+import '@/styles/global.css';
+import cormorant from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site, absoluteUrl, fullAddress } from '@/config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+const { title, description = site.description, image = site.seo.ogImage, noindex = false, jsonLd = [] } = Astro.props;
+const fullTitle = title ? site.seo.titleTemplate.replace('%s', title) : site.seo.defaultTitle;
+const canonical = absoluteUrl(Astro.url.pathname);
+const ogImage = absoluteUrl(image);
+
+const weekday = (d: string) => `https://schema.org/${d}`;
+const salonSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['HairSalon', 'LocalBusiness'],
+  '@id': absoluteUrl('/#salon'),
+  name: site.name,
+  alternateName: site.legalAlias,
+  url: absoluteUrl('/'),
+  image: ogImage,
+  description: site.description,
+  telephone: site.phone.href.replace('tel:', ''),
+  foundingDate: String(site.established),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.address.geo.lat, longitude: site.address.geo.lng },
+  openingHoursSpecification: site.hours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days.map(weekday),
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  areaServed: site.areasServed.map((n) => ({ '@type': 'Place', name: n })),
+  sameAs: Object.values(site.social).filter(Boolean),
+  ...(site.rating
+    ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.value, reviewCount: site.rating.count } }
+    : {}),
+};
+const schemas = [salonSchema, ...jsonLd];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FAF6EE" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href={cormorant} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jost} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a href="#main" class="sr-only-focusable fixed left-4 top-4 z-[100] rounded-full bg-ink px-5 py-3 text-ivory">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Sticky mobile call bar: the primary conversion path on phones -->
+    <div class="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-ivory/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+      <a href={site.phone.href} class="btn btn-primary w-full !min-h-14 text-lg" data-call="sticky">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+        Call Now · {site.phone.display}
+      </a>
+    </div>
+    <script>import '@/scripts/ui.ts';</script>
+  </body>
+</html>

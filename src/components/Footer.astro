@@ -1,0 +1,43 @@
+---
+import { site, fullAddress } from '@/config/site';
+import HoursList from './HoursList.astro';
+const year = new Date().getFullYear();
+const socials = Object.entries(site.social).filter(([, v]) => v);
+---
+<footer class="on-dark bg-ink text-ivory">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="font-serif text-4xl leading-none">Hi-Lites <span class="italic text-glass">Salon</span></p>
+      <p class="mt-5 max-w-sm text-ivory/75">{site.tagline}. Family-friendly and team-oriented, serving Brunswick County since {site.established}.</p>
+      <a href={site.phone.href} class="btn btn-light mt-7">Call {site.phone.display}</a>
+      {socials.length > 0 && (
+        <ul class="mt-6 flex gap-5">
+          {socials.map(([k, v]) => (<li><a class="link-u !text-ivory capitalize" href={v as string} rel="noopener" target="_blank">{k}<span class="sr-only"> (opens in a new tab)</span></a></li>))}
+        </ul>
+      )}
+    </div>
+    <div class="md:col-span-3">
+      <h2 class="eyebrow !text-glass !font-sans mb-5 !text-[0.78rem]">Visit</h2>
+      <address class="not-italic text-ivory/80">
+        {site.address.landmark}<br />
+        {site.address.street}<br />
+        {site.address.city}, {site.address.region} {site.address.postalCode}
+      </address>
+      <p class="mt-4 text-sm text-ivory/60">{site.address.parkingNote}</p>
+    </div>
+    <div class="md:col-span-4">
+      <h2 class="eyebrow !text-glass !font-sans mb-3 !text-[0.78rem]">Hours</h2>
+      <HoursList class="!divide-ivory/15 text-ivory [&_dd]:!text-ivory/75 [&_dt]:!text-ivory" />
+      <p class="mt-3 text-sm text-ivory/60">{site.hoursNote}</p>
+    </div>
+  </div>
+  <div class="border-t border-ivory/15">
+    <div class="container-x flex flex-col gap-4 py-6 text-sm text-ivory/65 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {site.nav.map((n) => (<li><a class="link-u !text-ivory/80" href={n.href}>{n.label}</a></li>))}
+        {site.showJoinTeam && <li><a class="link-u !text-ivory/80" href="/join-our-team">Join Our Team</a></li>}
+      </ul>
+    </div>
+  </div>
+</footer>
