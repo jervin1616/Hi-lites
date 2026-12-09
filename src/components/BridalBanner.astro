@@ -4,11 +4,11 @@ import Button from './Button.astro';
 import { site } from '@/config/site';
 ---
 <section class="relative isolate overflow-hidden text-ivory on-dark" aria-labelledby="bridal-banner-h">
-  <Img slot="bridal-banner" alt="" class="absolute inset-0 -z-20" imgClass="img-fill" sizes="100vw" widths={[768, 1280, 1920]} />
+  <Img slot="bridal-banner" alt="" fill class="-z-20" sizes="100vw" widths={[768, 1280, 1920]} />
   <div class="absolute inset-0 -z-10 bg-ink/65"></div>
   <div class="container-x grid gap-10 py-24 sm:py-32 lg:grid-cols-[1.2fr_1fr] lg:items-end">
     <div class="reveal">
-      <p class="eyebrow mb-4">Bridal &amp; special occasion</p>
+      <p class="eyebrow mb-4 !text-ivory">Bridal &amp; special occasion</p>
       <h2 id="bridal-banner-h" class="!text-ivory">Your Ocean Isle Beach wedding, with hair that holds up to the breeze.</h2>
       <p class="mt-5 max-w-xl text-lg text-ivory/85">Trials, bridal party styling and day-of timelines for beach and destination weddings, planned by phone so nothing is left to chance.</p>
     </div>

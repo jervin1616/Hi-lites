@@ -4,7 +4,7 @@ interface Props { eyebrow?: string; title: string; intro?: string; image?: strin
 const { eyebrow, title, intro, image, imageAlt = '' } = Astro.props;
 ---
 <section class="relative overflow-hidden bg-sand">
-  <div class:list={['container-x grid items-center gap-10 py-16 sm:py-24', image && 'lg:grid-cols-[1.1fr_0.9fr]']}>
+  <div class:list={['container-x grid items-center gap-10 py-16 sm:py-24', image && 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]']}>
     <div class="reveal max-w-2xl">
       {eyebrow && <p class="eyebrow mb-4">{eyebrow}</p>}
       <h1 class="!text-[clamp(2.6rem,6vw,4.5rem)]">{title}</h1>

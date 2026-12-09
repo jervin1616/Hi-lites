@@ -22,10 +22,10 @@ const more = categories.filter((c) => !['color', 'hair', 'bridal'].includes(c.id
 <Layout title={seo.title} description={seo.description}>
   <!-- HERO -->
   <section class="on-dark relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden text-ivory sm:min-h-[min(46rem,calc(100svh-5rem))]">
-    <Img slot="hero" alt="" priority class="hero-drift absolute inset-0 -z-20" sizes="100vw" widths={[640, 1024, 1440, 1920]} />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/20"></div>
+    <Img slot="hero" alt="" priority fill class="hero-drift -z-20" sizes="100vw" widths={[640, 1024, 1440, 1920]} />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/60 to-ink/40"></div>
     <div class="container-x w-full pb-16 pt-32 sm:pb-24">
-      <p class="eyebrow mb-5">Ocean Isle Beach, NC · Since {site.established}</p>
+      <p class="eyebrow mb-5 !text-ivory">Ocean Isle Beach, NC · Since {site.established}</p>
       <h1 class="max-w-4xl !text-ivory">Hair that looks like you, on your best day.</h1>
       <p class="mt-6 max-w-xl text-xl text-ivory/90">Expert color, thoughtful cuts and bridal styling from a family-friendly team that listens first.</p>
       <div class="mt-9 flex flex-wrap gap-3">

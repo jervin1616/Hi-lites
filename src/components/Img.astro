@@ -13,14 +13,15 @@ interface Props {
   imgClass?: string;
   aspect?: string; // tailwind aspect class e.g. "aspect-[4/5]"
   badge?: boolean;
+  fill?: boolean; // absolutely fill the nearest positioned parent (hero/banner backgrounds)
 }
 const {
   slot, alt, sizes = '100vw', widths = [480, 768, 1024, 1440, 1920],
-  priority = false, class: cls = '', imgClass = '', aspect = '', badge = true,
+  priority = false, class: cls = '', imgClass = '', aspect = '', badge = true, fill = false,
 } = Astro.props;
 const { image, placeholder } = resolveImage(slot);
 ---
-<div class:list={['relative overflow-hidden', aspect, cls]}>
+<div class:list={[fill ? 'absolute inset-0' : 'relative', 'overflow-hidden', aspect, cls]}>
   <Image
     src={image}
     alt={alt}
@@ -30,5 +31,5 @@ const { image, placeholder } = resolveImage(slot);
     fetchpriority={priority ? 'high' : 'auto'}
     class:list={['h-full w-full object-cover', imgClass]}
   />
-  {placeholder && badge && <PlaceholderBadge />}
+  {placeholder && badge && !fill && <PlaceholderBadge />}
 </div>
