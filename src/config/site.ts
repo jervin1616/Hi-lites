@@ -22,7 +22,8 @@ export const site = {
     href: 'tel:+19105792899',
   },
 
-  // TODO(owner): confirm. Older listings show "6810 Beach Dr SW, Ste E".
+  // Matches the salon's own hiring flyer ("925-8 Seaside Road, Ocean Isle Beach, NC 28469"). Older listings show
+  // "6810 Beach Dr SW, Ste E". TODO(owner): confirm "SW" and Unit 8 formatting.
   address: {
     street: '925 Seaside Rd SW, Unit 8',
     city: 'Ocean Isle Beach',

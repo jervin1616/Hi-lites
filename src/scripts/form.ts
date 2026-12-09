@@ -84,7 +84,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-inquiry]').forEach((form) 
       if (res.ok && out.ok) {
         const msg = form.dataset.success || 'Thank you! Your message is on its way. We will call you back to talk it through and find a time.';
         form.replaceChildren(Object.assign(document.createElement('p'), {
-          className: 'rounded-2xl bg-glass-soft p-6 font-serif text-2xl text-ink',
+          className: 'rounded-2xl bg-gold-soft p-6 font-serif text-2xl text-ink',
           textContent: msg,
           tabIndex: -1,
         }));

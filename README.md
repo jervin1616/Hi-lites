@@ -53,6 +53,10 @@ Secrets are never committed. Variables in `wrangler.jsonc` are not secret (email
 
 Manual deploy from your machine: `npm run deploy` (after `npx wrangler login`).
 
+## Design system
+
+Matched to the salon's hiring flyer: black `#151413`, metallic gold (`#C9A24B`, `#E3C37E`, with `#7A5A12` for gold *text* on cream so it passes AA), warm cream, brush-script accents (Kaushan Script, used only at large sizes), Cormorant Garamond headings and Jost body. Tokens live in `src/styles/global.css` (`@theme`). Dark sections use the `.on-dark` class; `.script`, `.ribbon`, `.gold-frame`, `.rule-gold` and `.floral` are the brand utilities. Fonts are self-hosted.
+
 ## Editing content (no code changes)
 
 | What | File |

@@ -17,7 +17,7 @@ const notice =
     : 'This is not a booking. We schedule appointments by phone. Send us a message and we will call you back to find a time.';
 ---
 <form id={id} method="post" action="/api/contact" novalidate data-inquiry data-success={success} class:list={['space-y-5', cls]} aria-describedby={`${id}-notice`}>
-  <p id={`${id}-notice`} class="rounded-xl border border-glass-deep/30 bg-glass-soft/60 px-4 py-3 text-[0.95rem] text-ink">
+  <p id={`${id}-notice`} class="rounded-xl border border-gold-deep/30 bg-gold-soft/60 px-4 py-3 text-[0.95rem] text-ink">
     <strong class="font-medium">{notice.split('. ')[0]}.</strong> {notice.split('. ').slice(1).join('. ')}
   </p>
   <input type="hidden" name="formType" value={type} />
@@ -109,7 +109,7 @@ const notice =
 
   <div class="flex flex-wrap items-center gap-4">
     <button type="submit" class="btn btn-primary" data-submit>{submitLabel}</button>
-    <p class="text-sm text-taupe-dark">Prefer to talk? <a class="link-u font-medium text-glass-deep" href={site.phone.href}>Call {site.phone.display}</a></p>
+    <p class="text-sm text-taupe-dark">Prefer to talk? <a class="link-u font-medium text-gold-deep" href={site.phone.href}>Call {site.phone.display}</a></p>
   </div>
   <p class="text-sm text-taupe-dark" role="status" aria-live="polite" data-status></p>
   <noscript><p class="text-sm text-taupe-dark">This form needs JavaScript. Please call us at {site.phone.display} instead.</p></noscript>

@@ -15,6 +15,7 @@
     "@astrojs/cloudflare": "^14.4.10",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/kaushan-script": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "tailwindcss": "^4.3.5",

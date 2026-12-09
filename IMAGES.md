@@ -6,6 +6,9 @@ Every image on the site is a **slot**: a file in `src/assets/placeholders/` name
 
 Regenerate the abstract placeholders any time with `node scripts/generate-placeholders.mjs`.
 
+## Brand look (taken from the salon's hiring flyer and interior photos)
+Black walls and chairs, white fixtures, metallic gold, cream, plus a rose/berry floral wallpaper accent and a pink velvet chair. The site uses black + gold + cream, with gold brush-script accents. **Ask the owner for the original, full-resolution files** of the storefront and the three interior shots used on the flyer (do not crop them out of the flyer, they will be low quality) and for the **vector logo** (the header/footer wordmark in `src/components/Logo.astro` is only a text approximation). Good first picks: storefront for `about`, the long interior shot for `hero`, the pink chair / wallpaper corner for `join-team`.
+
 > Privacy: only use photos you have the right to publish, and get written permission from any identifiable client or stylist.
 
 | Slot (file name) | Used on | Recommended size | Subject |

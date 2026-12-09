@@ -21,7 +21,7 @@ const items = await Promise.all(
 const categories = ['All', 'Cut', 'Color', 'Bridal', 'Nails'];
 ---
 <Layout title={seo.title} description={seo.description}>
-  <PageHero eyebrow="Gallery" title="A look at our work." intro="Color, cuts, bridal styling and nails. Real photos of real clients are coming soon." />
+  <PageHero eyebrow="Gallery" title="A look at" accent="our work." intro="Color, cuts, bridal styling and nails. Real photos of real clients are coming soon." />
   <section class="section" data-gallery>
     <div class="container-x">
       <div role="group" aria-label="Filter gallery" class="mb-10 flex flex-wrap gap-2">
@@ -41,7 +41,7 @@ const categories = ['All', 'Cut', 'Color', 'Bridal', 'Nails'];
           </li>
         ))}
       </ul>
-      <p class="reveal mt-12 text-lg text-taupe-dark">Like what you see? <a class="link-u font-medium text-glass-deep" href={site.phone.href}>Call {site.phone.display}</a> to talk about your look.</p>
+      <p class="reveal mt-12 text-lg text-taupe-dark">Like what you see? <a class="link-u font-medium text-gold-deep" href={site.phone.href}>Call {site.phone.display}</a> to talk about your look.</p>
     </div>
 
     <dialog class="m-auto max-h-[94svh] w-[min(96vw,64rem)] overflow-hidden rounded-2xl border-0 bg-ink p-0 text-ivory backdrop:bg-ink/80 backdrop:backdrop-blur-sm" aria-label="Photo viewer" data-lightbox>

@@ -3,7 +3,7 @@ interface Props { rating: number; class?: string }
 const { rating, class: cls = '' } = Astro.props;
 const full = Math.round(rating);
 ---
-<span class:list={['inline-flex gap-0.5 align-middle text-glass-deep', cls]} role="img" aria-label={`${rating} out of 5 stars`}>
+<span class:list={['inline-flex gap-0.5 align-middle text-gold-deep', cls]} role="img" aria-label={`${rating} out of 5 stars`}>
   {Array.from({ length: 5 }).map((_, i) => (
     <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4" fill={i < full ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.4">
       <path d="M10 1.8l2.4 5 5.4.7-4 3.8 1 5.4L10 14l-4.8 2.7 1-5.4-4-3.8 5.4-.7z" />

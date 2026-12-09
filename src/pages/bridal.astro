@@ -19,7 +19,7 @@ const steps = [
 ];
 ---
 <Layout title={seo.title} description={seo.description}>
-  <PageHero eyebrow="Bridal and events" title="Wedding-day hair, planned with care." intro="Ocean Isle Beach weddings call for hair that looks polished and stays put in the sea breeze. We plan every detail ahead, by phone." image="bridal-banner" imageAlt="Placeholder image for bridal hair">
+  <PageHero eyebrow="Bridal and events" title="Wedding-day hair," accent="planned with care." intro="Ocean Isle Beach weddings call for hair that looks polished and stays put in the sea breeze. We plan every detail ahead, by phone." image="bridal-banner" imageAlt="Placeholder image for bridal hair">
     <div class="mt-8 flex flex-wrap gap-3">
       <Button href={site.phone.href}>Call to plan your day</Button>
       <Button href="#inquiry" variant="secondary">Send event details</Button>
@@ -32,7 +32,7 @@ const steps = [
       <ol class="mt-14 grid gap-8 md:grid-cols-3">
         {steps.map((s, i) => (
           <li class="reveal rounded-2xl border border-sand-deep p-8" style={`--d:${i * 100}ms`}>
-            <span class="font-serif text-5xl text-glass-deep">{s.n}</span>
+            <span class="font-serif text-5xl text-gold-deep">{s.n}</span>
             <h3 class="mt-4">{s.t}</h3>
             <p class="mt-3 text-taupe-dark">{s.d}</p>
           </li>

@@ -1,0 +1,9 @@
+---
+// Text approximation of the salon's brush-script wordmark. TODO(owner): supply the vector logo and swap it in here.
+interface Props { size?: 'md' | 'lg'; class?: string }
+const { size = 'md', class: cls = '' } = Astro.props;
+---
+<span class:list={['inline-flex flex-col items-center leading-none', cls]}>
+  <span class:list={['script !text-ivory', size === 'lg' ? 'text-6xl' : 'text-[2rem]']}>Hi-Lites</span>
+  <span class:list={['font-serif uppercase text-gold-light pl-[0.5em]', size === 'lg' ? 'text-2xl tracking-[0.5em] -mt-1' : 'text-[0.8rem] tracking-[0.5em] -mt-1']}>Salon</span>
+</span>

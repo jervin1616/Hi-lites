@@ -1,17 +1,17 @@
 ---
 import { site } from '@/config/site';
 import Button from './Button.astro';
-import PlaceholderBadge from './PlaceholderBadge.astro';
 ---
 {site.showJoinTeam && (
   <section class="section" aria-labelledby="join-callout-h">
     <div class="container-x">
-      <div class="reveal relative overflow-hidden rounded-[2rem] border border-sand-deep bg-sand p-8 sm:p-14">
-        <div class="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div class="on-dark floral gold-frame reveal relative overflow-hidden rounded-[2rem] p-8 sm:p-14">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div>
-            <p class="eyebrow mb-4">Now welcoming stylists</p>
-            <h2 id="join-callout-h">Two chairs are open. Come build your book with us.</h2>
-            <p class="lead mt-5 max-w-xl">Join as a commission stylist or rent a booth and run your own business inside a salon that is established, loyal and family-friendly. <PlaceholderBadge inline label="Placeholder copy" /></p>
+            <p class="eyebrow mb-4">We&rsquo;re growing</p>
+            <h2 id="join-callout-h">Join our team!</h2>
+            <p class="mt-4"><span class="ribbon">Now hiring</span></p>
+            <p class="lead mt-6 max-w-xl">Experienced hairstylists: full-time, booth rent and commission options available. Bring your talent. Build your dream. Grow with us.</p>
           </div>
           <div class="flex flex-wrap gap-3 lg:justify-end">
             <Button href="/join-our-team">See both options</Button>

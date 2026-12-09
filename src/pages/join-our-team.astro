@@ -30,6 +30,7 @@ const paths = [
     next: 'Call us to discuss what is included and see the space.',
   },
 ];
+const offer = ['Flexible scheduling', 'Supportive & positive environment', 'Ongoing education opportunities', 'Loyal clientele & walk-in traffic', 'Booth rent & commission options']; // from the salon's own hiring flyer
 const why = [
   ['Established in 2011', 'More than a decade of steady, loyal business in Ocean Isle Beach.'],
   ['Loyal, long-term clientele', 'Clients who stay for years, and who refer their families and friends.'],
@@ -40,16 +41,22 @@ const why = [
 ];
 ---
 <Layout title={seo.title} description={seo.description}>
-  <PageHero eyebrow="Join our team" title="Two chairs are open at Hi-Lites." intro="We are open to commission stylists and booth renters. Choose the path that fits how you want to work." image="join-team" imageAlt="Placeholder image for the salon workspace">
+  <PageHero eyebrow="We’re growing" title="Join our team!" intro="Two chairs are open. We welcome full-time, experienced hairstylists, on commission or booth rent. Choose the path that fits how you want to work." image="join-team" imageAlt="Placeholder image for the salon workspace">
+    <p class="mt-6"><span class="ribbon">Now hiring</span></p>
     <div class="mt-8 flex flex-wrap gap-3">
       <Button href={site.phone.href}>Call to discuss terms</Button>
+      <Button href={site.phone.href.replace('tel:', 'sms:')} variant="secondary">Text us</Button>
       <Button href="#inquiry" variant="secondary">Send an inquiry</Button>
     </div>
+    <p class="script mt-6 text-2xl">Love your work. Love your salon.</p>
   </PageHero>
 
   <section class="section">
     <div class="container-x">
       <SectionHeading eyebrow="Two ways to work with us" title="Pick your path" />
+      <ul class="reveal mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="What we offer">
+        {offer.map((o) => (<li class="flex items-start gap-3 rounded-xl border border-gold/50 bg-ivory px-4 py-3 text-[0.95rem]"><svg aria-hidden="true" viewBox="0 0 20 20" class="mt-1 h-4 w-4 shrink-0 text-gold-deep" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>{o}</li>))}
+      </ul>
       <div class="mt-14 grid gap-8 lg:grid-cols-2">
         {paths.map((p, i) => (
           <article id={p.id} class="reveal flex flex-col rounded-[2rem] border border-sand-deep bg-ivory p-8 shadow-[var(--shadow-soft)] sm:p-10" style={`--d:${i * 100}ms`}>
@@ -59,7 +66,7 @@ const why = [
             <p class="text-taupe-dark">{p.fit}</p>
             <h4 class="eyebrow mt-8 mb-2 font-sans !text-[0.78rem]">What the salon provides</h4>
             <ul class="space-y-2 text-taupe-dark">
-              {p.provides.map((x) => (<li class="flex gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-glass-deep"></span>{x}</li>))}
+              {p.provides.map((x) => (<li class="flex gap-3"><span aria-hidden="true" class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-deep"></span>{x}</li>))}
             </ul>
             <div class="mt-8 rounded-xl bg-sand px-5 py-4">
               <p class="font-medium text-ink">Terms: Call to discuss terms</p>
@@ -90,7 +97,7 @@ const why = [
 
   <section class="section" id="inquiry">
     <div class="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-      <SectionHeading eyebrow="Get in touch" title="Tell us about yourself" intro="A few quick details help us have a better first conversation. Your inquiry goes directly to the salon owner." />
+      <SectionHeading eyebrow="Ready to shine?" title="Bring your talent." script="Build your dream. Grow with us!" intro="A few quick details help us have a better first conversation. Your inquiry goes directly to the salon owner." />
       <div class="reveal rounded-[2rem] bg-sand p-6 sm:p-10"><InquiryForm type="join" /></div>
     </div>
   </section>

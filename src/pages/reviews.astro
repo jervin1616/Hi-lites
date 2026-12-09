@@ -12,7 +12,7 @@ const seo = site.seo.pages.reviews;
 const reviews = (await getCollection('reviews')).map((r) => r.data);
 ---
 <Layout title={seo.title} description={seo.description}>
-  <PageHero eyebrow="Reviews" title="What our clients say." intro="We are proud of the relationships we have built. Here are words from the people in our chairs." />
+  <PageHero eyebrow="Reviews" title="What our" accent="clients say." intro="We are proud of the relationships we have built. Here are words from the people in our chairs." />
   <section class="section">
     <div class="container-x">
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

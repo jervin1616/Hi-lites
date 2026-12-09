@@ -13,7 +13,7 @@ const reviews = showAll ? all : all.slice(0, limit);
 <section class="section bg-sand" aria-labelledby="reviews-h">
   <div class="container-x">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeading eyebrow="Kind words" title="Clients who stay for years" intro="Some of our clients have been with us for 15 years or more. Here is what people say." />
+      <SectionHeading eyebrow="Kind words" title="Clients who" script="stay for years" intro="Some of our clients have been with us for 15 years or more. Here is what people say." />
       {site.rating && (
         <p class="reveal text-taupe-dark"><StarRating rating={site.rating.value} /> <span class="ml-2 font-medium text-ink">{site.rating.value}</span> from {site.rating.count}+ reviews</p>
       )}

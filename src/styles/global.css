@@ -3,24 +3,31 @@
 @import '@fontsource/cormorant-garamond/latin-500-italic.css';
 @import '@fontsource/cormorant-garamond/latin-600.css';
 @import '@fontsource-variable/jost/wght.css';
+@import '@fontsource/kaushan-script/latin-400.css';
 
 /* ---------- Design tokens ---------- */
 @theme {
-  --color-ivory: #faf6ee;
-  --color-sand: #efe6d6;
-  --color-sand-deep: #e2d4bc;
+  /* Brand: black + metallic gold + warm cream, from the salon's own signage and hiring flyer.
+     Rose/berry (wallpaper, pink chair) is used only in placeholder art and small accents. */
+  --color-ivory: #f7f2e9;
+  --color-sand: #efe7d8;
+  --color-sand-deep: #ddd0b8;
   --color-taupe: #8c7b6b;
   --color-taupe-dark: #5c5046;
-  --color-ink: #22201d;
-  --color-glass: #9fbfb5;
-  --color-glass-soft: #dbe8e3;
-  --color-glass-deep: #3f6d64;
+  --color-ink: #151413;
+  --color-ink-soft: #211f1d;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e3c37e;
+  --color-gold-soft: #f1e3bf;
+  --color-gold-deep: #7a5a12; /* gold for TEXT on cream (5.7:1) */
+  --color-rose: #8c3b52;
 
   --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
   --font-sans: 'Jost Variable', 'Jost', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Kaushan Script', 'Segoe Script', 'Brush Script MT', cursive;
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --shadow-soft: 0 1px 2px rgb(34 32 29 / 0.04), 0 12px 32px -12px rgb(34 32 29 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(21 20 19 / 0.05), 0 12px 32px -12px rgb(21 20 19 / 0.25);
 }
 
 @layer base {
@@ -49,13 +56,13 @@
   h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
   h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-glass); color: var(--color-ink); }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
   :focus-visible {
-    outline: 3px solid var(--color-glass-deep);
+    outline: 3px solid var(--color-gold-deep);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  .on-dark :focus-visible { outline-color: var(--color-glass); }
+  .on-dark :focus-visible { outline-color: var(--color-gold-light); }
 }
 
 @layer components {
@@ -63,13 +70,13 @@
   .section { @apply py-20 sm:py-28; }
 
   .eyebrow {
-    @apply font-sans text-glass-deep;
+    @apply font-sans text-gold-deep;
     font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
-  .on-dark .eyebrow { color: var(--color-glass); }
+  .on-dark .eyebrow { color: var(--color-gold-light); }
 
   .lead { @apply text-taupe-dark; font-size: 1.2rem; line-height: 1.65; }
 
@@ -82,12 +89,12 @@
     transition: transform .35s var(--ease-out-soft), background-color .25s, color .25s, box-shadow .35s, border-color .25s;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn-primary { @apply bg-ink text-ivory; box-shadow: var(--shadow-soft); }
-  .btn-primary:hover { background: var(--color-glass-deep); }
+  .btn-primary { background: var(--color-gold); color: var(--color-ink); box-shadow: var(--shadow-soft); }
+  .btn-primary:hover { background: var(--color-gold-light); }
   .btn-secondary { @apply border border-ink bg-transparent text-ink; }
   .btn-secondary:hover { @apply bg-ink text-ivory; }
   .btn-light { @apply bg-ivory text-ink; }
-  .btn-light:hover { background: var(--color-glass-soft); }
+  .btn-light:hover { background: var(--color-gold-soft); }
   .btn-outline-light { @apply border border-ivory/70 bg-transparent text-ivory; }
   .btn-outline-light:hover { @apply bg-ivory text-ink; }
 
@@ -114,20 +121,52 @@
     transition: border-color .2s, box-shadow .2s;
   }
   textarea.field { @apply py-3; min-height: 8rem; }
-  .field:focus { border-color: var(--color-glass-deep); box-shadow: 0 0 0 3px rgb(63 109 100 / .25); outline: none; }
+  .field:focus { border-color: var(--color-gold-deep); box-shadow: 0 0 0 3px rgb(63 109 100 / .25); outline: none; }
   .field[aria-invalid='true'] { border-color: #9b2c2c; }
   .field-error { color: #8a2424; font-size: .9rem; margin-top: .25rem; }
   .check {
     @apply inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-taupe/60 bg-white px-4;
     transition: background-color .2s, border-color .2s;
   }
-  .check:has(input:checked) { background: var(--color-glass-soft); border-color: var(--color-glass-deep); }
-  .check:has(input:focus-visible) { outline: 3px solid var(--color-glass-deep); outline-offset: 2px; }
-  .check input { accent-color: var(--color-glass-deep); width: 1.1rem; height: 1.1rem; }
+  .check:has(input:checked) { background: var(--color-gold-soft); border-color: var(--color-gold-deep); }
+  .check:has(input:focus-visible) { outline: 3px solid var(--color-gold-deep); outline-offset: 2px; }
+  .check input { accent-color: var(--color-gold-deep); width: 1.1rem; height: 1.1rem; }
 
   /* Long-form text */
   .prose-salon p { @apply mb-5 text-taupe-dark; }
   .prose-salon p:last-child { margin-bottom: 0; }
+
+  /* ---- Dark (black) sections: flip type colors ---- */
+  .on-dark { background-color: var(--color-ink); color: var(--color-ivory); }
+  .on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { color: var(--color-ivory); }
+  .on-dark .lead, .on-dark .prose-salon p, .on-dark .text-taupe-dark { color: rgb(247 242 233 / 0.78); }
+  .on-dark .text-ink { color: var(--color-ivory); }
+  .on-dark .text-gold-deep { color: var(--color-gold-light); }
+  .on-dark .link-u { color: var(--color-ivory); }
+  .on-dark .btn-secondary { border-color: var(--color-gold); color: var(--color-gold-light); }
+  .on-dark .btn-secondary:hover { background: var(--color-gold); color: var(--color-ink); }
+  .on-dark .divide-sand-deep > * + *, .on-dark .border-sand-deep { border-color: rgb(201 162 75 / 0.35); }
+
+  /* Script accent (gold brush script, like the flyer's "Join Our Team!") */
+  .script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--color-gold-deep); line-height: 1.15; }
+  .on-dark .script, .script-gold { color: var(--color-gold-light); }
+
+  /* Gold ribbon label ("NOW HIRING") */
+  .ribbon {
+    display: inline-block; padding: .55rem 2.4rem; background: linear-gradient(180deg, #d9b45e, #c29a3f);
+    color: var(--color-ink); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: .95rem;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  }
+  /* Thin gold frame, as around the photos on the flyer */
+  .gold-frame { border: 1px solid rgb(201 162 75 / .75); }
+  /* "— TEXT —" rule */
+  .rule-gold { display: flex; align-items: center; gap: 1rem; }
+  .rule-gold::after { content: ''; height: 1px; flex: 1; max-width: 3rem; background: var(--color-gold); }
+  /* Subtle floral wallpaper nod (rose on black) */
+  .floral {
+    background-color: var(--color-ink);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%238c3b52' fill-opacity='0.3'%3E%3Ccircle cx='36.0' cy='27.0' r='7'/%3E%3Ccircle cx='44.6' cy='33.2' r='7'/%3E%3Ccircle cx='41.3' cy='43.3' r='7'/%3E%3Ccircle cx='30.7' cy='43.3' r='7'/%3E%3Ccircle cx='27.4' cy='33.2' r='7'/%3E%3Ccircle cx='36' cy='36' r='3.9' fill='%23c9a24b' fill-opacity='.35'/%3E%3C/g%3E%3Cg fill='%238c3b52' fill-opacity='0.26'%3E%3Ccircle cx='106.0' cy='97.0' r='5.5'/%3E%3Ccircle cx='112.7' cy='101.8' r='5.5'/%3E%3Ccircle cx='110.1' cy='109.7' r='5.5'/%3E%3Ccircle cx='101.9' cy='109.7' r='5.5'/%3E%3Ccircle cx='99.3' cy='101.8' r='5.5'/%3E%3Ccircle cx='106' cy='104' r='3.0' fill='%23c9a24b' fill-opacity='.35'/%3E%3C/g%3E%3Ccircle cx='100' cy='30' r='2.5' fill='%23c9a24b' fill-opacity='.22'/%3E%3Ccircle cx='30' cy='108' r='2.5' fill='%23c9a24b' fill-opacity='.22'/%3E%3C/svg%3E");
+  }
 }
 
 /* ---------- Motion ---------- */

@@ -1,10 +1,10 @@
 ---
-interface Props { eyebrow?: string; title: string; intro?: string; align?: 'left' | 'center'; as?: 'h1' | 'h2'; class?: string }
-const { eyebrow, title, intro, align = 'left', as: Tag = 'h2', class: cls = '' } = Astro.props;
+interface Props { eyebrow?: string; title: string; script?: string; intro?: string; align?: 'left' | 'center'; as?: 'h1' | 'h2'; class?: string }
+const { eyebrow, title, script, intro, align = 'left', as: Tag = 'h2', class: cls = '' } = Astro.props;
 ---
 <div class:list={['reveal max-w-2xl', align === 'center' && 'mx-auto text-center', cls]}>
   {eyebrow && <p class="eyebrow mb-4">{eyebrow}</p>}
-  <Tag>{title}</Tag>
+  <Tag>{title}{script && <span class="script mt-1 block !text-[0.8em]">{script}</span>}</Tag>
   {intro && <p class="lead mt-5">{intro}</p>}
   <slot />
 </div>

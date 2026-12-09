@@ -18,7 +18,7 @@ const faqLd = {
 };
 ---
 <Layout title={seo.title} description={seo.description} jsonLd={[faqLd]}>
-  <PageHero eyebrow="Services" title="Everything you need to feel like yourself." intro="From a trusted cut to color correction and wedding-day hair. We schedule by phone so every client gets the time they deserve.">
+  <PageHero eyebrow="Services" title="Everything you need" accent="to feel like yourself." intro="From a trusted cut to color correction and wedding-day hair. We schedule by phone so every client gets the time they deserve.">
     <div class="mt-8 flex flex-wrap gap-3">
       <Button href={site.phone.href}>Call {site.phone.display}</Button>
       <Button href="/contact#message" variant="secondary">Send a Message</Button>
@@ -46,7 +46,7 @@ const faqLd = {
                   <h3 class="!text-2xl">{it.name}</h3>
                   <p class="mt-1 text-taupe-dark">{it.description}</p>
                 </div>
-                <span class="shrink-0 pt-1 text-sm font-medium text-glass-deep">{it.price ?? 'Call for pricing'}</span>
+                <span class="shrink-0 pt-1 text-sm font-medium text-gold-deep">{it.price ?? 'Call for pricing'}</span>
               </li>
             ))}
           </ul>
