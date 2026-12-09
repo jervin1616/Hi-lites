@@ -1,12 +1,17 @@
 ---
 import StarRating from './StarRating.astro';
 import PlaceholderBadge from './PlaceholderBadge.astro';
-interface Props { author: string; rating: number; text: string; source: string; date?: string; placeholder?: boolean }
-const { author, rating, text, source, date, placeholder = false } = Astro.props;
+interface Props { author: string; rating?: number; recommends?: boolean; text: string; source: string; date?: string; placeholder?: boolean }
+const { author, rating, recommends = false, text, source, date, placeholder = false } = Astro.props;
 ---
 <figure class="relative flex h-full flex-col rounded-2xl bg-ivory p-7 shadow-[var(--shadow-soft)]">
   {placeholder && <PlaceholderBadge class="!right-4 !left-auto !top-4" />}
-  <StarRating rating={rating} />
+  {rating ? <StarRating rating={rating} /> : recommends && (
+    <p class="inline-flex items-center gap-2 text-sm font-medium text-glass-deep">
+      <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l4 4 8-9"/></svg>
+      Recommends Hi-Lites Salon
+    </p>
+  )}
   <blockquote class="mt-4 flex-1 font-serif text-[1.35rem] leading-snug text-ink">
     <p>&ldquo;{text}&rdquo;</p>
   </blockquote>

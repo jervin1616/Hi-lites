@@ -43,3 +43,5 @@ Everything below is unverified (from public research) or still a placeholder. Se
 - [ ] Facebook reviews: owner is pasting these next.
 - [ ] Reviews were pasted verbatim (typos included). Dates were omitted because Google only gave relative dates ("a year ago"); add exact dates if wanted.
 - [ ] Left out on purpose: entries with no text, one spam-looking entry ("Berks County House Buyers"), and one critical review naming a stylist. Owner decision; if you show a star total, take it from Google's real aggregate, not from this curated set.
+- [ ] Facebook reviews added (3 with text). Facebook uses "recommends", not stars, so they show a "Recommends" label instead of a star rating. Omitted: 2 recommendations with no text (Michael M., Melissa M. S.). Mary S.'s review says "all three girls"; likely an older review (the team is now four).
+- [ ] Facebook page shows "96% recommend (17 reviews)". Confirm and decide whether to display it; it can't feed `AggregateRating` schema (that needs star values).

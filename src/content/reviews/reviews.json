@@ -70,5 +70,23 @@
     "rating": 5,
     "text": "Love my new haircut!",
     "source": "Google"
+  },
+  {
+    "author": "Mary S.",
+    "recommends": true,
+    "text": "This is a great salon. All three girls are amazing stylists. I go to Tracy who has been so awsome. She always does a great job on my hair. I would recommend them as a high end salon with a laid back, fun atmosphere that is reasonably priced.",
+    "source": "Facebook"
+  },
+  {
+    "author": "Cara A.",
+    "recommends": true,
+    "text": "Always an awesome experience with these ladies!! Never disappointed!",
+    "source": "Facebook"
+  },
+  {
+    "author": "Kimberly F.",
+    "recommends": true,
+    "text": "I love this salon! The girls do a fantastic job and I love hanging out with them... ♡",
+    "source": "Facebook"
   }
 ]

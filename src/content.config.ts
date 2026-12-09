@@ -50,7 +50,9 @@ const reviews = defineCollection({
   }),
   schema: z.object({
     author: z.string(), // first name + last initial, e.g. "Jane D."
-    rating: z.number().min(1).max(5),
+    // Google reviews have stars. Facebook uses "recommends" (yes/no), so rating is optional there.
+    rating: z.number().min(1).max(5).optional(),
+    recommends: z.boolean().default(false),
     text: z.string(),
     source: z.enum(['Google', 'Facebook']),
     date: z.string().optional(),
