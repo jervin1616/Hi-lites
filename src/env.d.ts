@@ -23,3 +23,12 @@ interface ImportMetaEnv {
   readonly PUBLIC_SHOW_PLACEHOLDERS?: string;
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
 }
+
+// Minimal typings so we don't need the full (DOM-conflicting) generated workers types.
+interface KVNamespace {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
+}
+declare module 'cloudflare:workers' {
+  export const env: Cloudflare.Env;
+}

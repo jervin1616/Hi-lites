@@ -1,0 +1,39 @@
+# Owner confirmation checklist
+
+Everything below is unverified (from public research) or still a placeholder. Search the code for `TODO` and the on-page `PLACEHOLDER` badges.
+
+## Business facts (`src/config/site.ts`)
+- [ ] **Address**: 925 Seaside Rd SW, Unit 8 (Sunset Commons) vs older listings: 6810 Beach Dr SW, Ste E. Confirm the current one.
+- [ ] **Map coordinates** (`address.geo`) and the **parking note**.
+- [ ] **Hours**: Mon–Fri 9–5, closed Sat/Sun is from conflicting sources.
+- [ ] **Phone**: (910) 579-2899.
+- [ ] **Prices**: add `price` to items in `src/content/services/*.json`, or leave as "Call for pricing".
+- [ ] **Services list**: confirm every service and add or remove items.
+- [ ] **Rating**: confirm real number and count (about 4.8–4.9, 47+ reviews), then set `rating` in `site.ts`.
+- [ ] **Social links** (Facebook, Instagram) in `site.ts`.
+- [ ] **Google reviews URL** (`googleReviewsUrl`) for "Read more reviews on Google".
+- [ ] **Claims in copy**: "some clients 15+ years", "established 2011", "family-friendly".
+
+## Team
+- [ ] Stylist **last names** (if wanted), **titles**, **specialties**, real **80–120 word bios**, and **years of experience** (`src/content/stylists/*.md`). Remove `placeholder: true` when done.
+- [ ] **Portrait photos** for Cheyenne, Tracy, Maryann, Lauren (with their permission).
+
+## Join Our Team
+- [ ] **Does the page stay?** (`showJoinTeam` in `site.ts`).
+- [ ] **Hiring email address** (`HIRING_EMAIL`).
+- [ ] **Commission terms** and **booth rental terms**: intentionally **not** on the site ("Call to discuss terms").
+- [ ] **What the salon provides** for each arrangement (placeholder lists in `src/pages/join-our-team.astro`).
+- [ ] Confirm the "Why Hi-Lites" copy.
+
+## Content and media
+- [ ] Real **photos** for every slot (`IMAGES.md`) and the gallery (categories + alt text).
+- [ ] **About page story** in the owner's words (`src/pages/about.astro`).
+- [ ] **Real reviews** (see README, "Reviews format").
+- [ ] FAQ answers, especially "walk-ins" and "parking".
+
+## Launch
+- [ ] **Domain** and `PUBLIC_SITE_URL`.
+- [ ] **Contact email** (`CONTACT_EMAIL`) and a verified Resend sender (`FROM_EMAIL`).
+- [ ] Real Turnstile keys and Resend key in Cloudflare.
+- [ ] Set `PUBLIC_SHOW_PLACEHOLDERS=false` once nothing is placeholder.
+- [ ] Google Business Profile: match name, address, phone and hours to the site.

@@ -37,11 +37,10 @@ const reviews = (await getCollection('reviews')).map((r) => r.data);
     </div>
   </section>
 </Layout>
-{site.googleReviewsFeed && (
-  <script>
+<script>
     const box = document.querySelector<HTMLElement>('[data-google-feed]');
     if (box) {
-      fetch('/api/google-reviews').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      fetch('/api/google-reviews').then((r) => (r.ok ? (r.json() as Promise<any>) : null)).then((d: { reviews?: { text: string; author: string; rating: number; when: string }[]; mapsUri?: string } | null) => {
         if (!d || !d.reviews?.length) return;
         const list = box.querySelector('[data-google-list]')!;
         for (const v of d.reviews) {
@@ -57,5 +56,4 @@ const reviews = (await getCollection('reviews')).map((r) => r.data);
         box.hidden = false;
       }).catch(() => {});
     }
-  </script>
-)}
+</script>

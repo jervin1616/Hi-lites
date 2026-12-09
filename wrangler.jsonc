@@ -14,7 +14,6 @@
     "CONTACT_EMAIL": "TODO-salon@example.com",
     "HIRING_EMAIL": "TODO-hiring@example.com",
     "FROM_EMAIL": "Hi-Lites Website <website@example.com>",
-    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
     "GOOGLE_PLACE_ID": "",
     "ENABLE_GOOGLE_REVIEWS": "false"
   }
