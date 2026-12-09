@@ -34,7 +34,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-inquiry]').forEach((form) 
         widgetId = window.turnstile!.render(box, { sitekey: box.dataset.sitekey, theme: 'light' });
       })
       .catch(() => {
-        status.textContent = 'Could not load the verification check. Please call us instead.';
+        status.textContent = 'We could not load the security check. Please call us instead.';
       }));
 
   form.addEventListener('focusin', ensureWidget, { once: true });
@@ -72,7 +72,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-inquiry]').forEach((form) 
     await ensureWidget();
     const token = (form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]'))?.value;
     if (!token) {
-      status.textContent = 'Please wait for the verification check to finish, then press send again.';
+      status.textContent = 'Please wait a moment for the security check to finish, then press send again.';
       return;
     }
 
@@ -100,7 +100,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-inquiry]').forEach((form) 
       }
       window.turnstile?.reset(widgetId);
     } catch {
-      status.textContent = 'Network error. Please try again, or call us.';
+      status.textContent = 'We could not connect. Please try again, or call us.';
       window.turnstile?.reset(widgetId);
     } finally {
       if (form.isConnected) { submit.disabled = false; submit.textContent = submit.dataset.label || 'Send message'; }

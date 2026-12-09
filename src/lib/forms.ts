@@ -20,7 +20,7 @@ export function validate(fd: FormData): { ok: true; data: CleanForm } | { ok: fa
   const errors: FieldErrors = {};
   const rawType = clean(fd.get('formType'), 20);
   if (rawType !== 'message' && rawType !== 'bridal' && rawType !== 'join') {
-    return { ok: false, errors: { _form: 'Unknown form.' } };
+    return { ok: false, errors: { _form: 'Sorry, that did not work. Please call us.' } };
   }
   const type = rawType as FormType;
   const f: Record<string, string> = {};

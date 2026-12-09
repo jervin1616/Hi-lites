@@ -60,9 +60,8 @@ for (const [name, w, h, dark = false, pos = 'center', desc = ''] of slots) {
     `<rect width="${w}" height="${h}" fill="${c.bg}"/>` +
     `<rect x="${w * 0.03}" y="${h * 0.03}" width="${w * 0.94}" height="${h * 0.94}" fill="none" stroke="${c.line}" stroke-width="${Math.max(2, w * 0.003)}" stroke-dasharray="${w * 0.02} ${w * 0.015}"/>` +
     `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${big}" letter-spacing="${big * 0.18}" fill="${c.fg}">PLACEHOLDER</text>` +
-    `<text x="${cx}" y="${cy + big * 1.1}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${small}" letter-spacing="${small * 0.12}" fill="${c.fg}" opacity=".75">${name} · ${w}×${h}</text>` +
     wrap(desc, Math.round(((bg ? w * 0.36 : w * 0.8)) / (small * 0.55)))
-      .map((l, i) => `<text x="${cx}" y="${cy + big * 2.3 + i * small * 1.5}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(small * 1.15)}" fill="${c.fg}">${esc(l)}</text>`)
+      .map((l, i) => `<text x="${cx}" y="${cy + big * 1.3 + i * small * 1.5}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(small * 1.15)}" fill="${c.fg}">${esc(l)}</text>`)
       .join('') +
     `</svg>\n`;
   writeFileSync(new URL(`${name}.svg`, OUT), svg);

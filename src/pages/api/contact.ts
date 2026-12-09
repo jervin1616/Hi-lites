@@ -24,16 +24,16 @@ async function verifyTurnstile(token: string, ip: string | null) {
 export const POST: APIRoute = async ({ request }) => {
   // Same-origin only.
   const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false, error: 'Forbidden.' }, 403);
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false, error: 'Sorry, that did not work. Please call us.' }, 403);
 
   const len = Number(request.headers.get('content-length') || 0);
-  if (len > 30_000) return json({ ok: false, error: 'Message too large.' }, 413);
+  if (len > 30_000) return json({ ok: false, error: 'Your message is too long. Please shorten it.' }, 413);
 
   let fd: FormData;
   try {
     fd = await request.formData();
   } catch {
-    return json({ ok: false, error: 'Invalid submission.' }, 400);
+    return json({ ok: false, error: 'Sorry, that did not work. Please call us.' }, 400);
   }
 
   // Honeypot: real users never see or fill this. Pretend success so bots learn nothing.
@@ -43,9 +43,9 @@ export const POST: APIRoute = async ({ request }) => {
   if (!result.ok) return json({ ok: false, errors: result.errors }, 422);
 
   const token = (fd.get('cf-turnstile-response') as string | null) || '';
-  if (!token) return json({ ok: false, error: 'Please complete the verification check and try again.' }, 400);
+  if (!token) return json({ ok: false, error: 'Please complete the security check and try again.' }, 400);
   const human = await verifyTurnstile(token, request.headers.get('CF-Connecting-IP')).catch(() => false);
-  if (!human) return json({ ok: false, error: 'Verification failed. Please try again, or call us.' }, 400);
+  if (!human) return json({ ok: false, error: 'The security check did not pass. Please try again, or call us.' }, 400);
 
   const { subject, text, html } = buildEmail(result.data);
   const to = result.data.type === 'join' ? env.HIRING_EMAIL : env.CONTACT_EMAIL;

@@ -90,11 +90,9 @@ ${cb('Client photos', ['I have written permission for client photos', 'I will as
 ${q('Your logo: please send the original file (vector / .ai / .eps / .svg / high-res PNG). Where is it?', 1)}
 ${q('Colors and fonts you use for your branding (the website currently uses black, gold and cream)', 1)}`)}
 
-${sec(8, 'Reviews and your online presence', 'These help people find you on Google.', `
+${sec(8, 'Your online presence', 'These help people find you on Google.', `
 ${cb('Google Business Profile', ['I own and manage it', 'Someone else manages it', 'Not sure / I need help'])}
 ${q('Facebook page and Instagram links (leave blank if none)', 2)}
-${cb('May we show the Google and Facebook reviews you gave us, first name and last initial only?', ['Yes', 'No'])}
-${q('Your real Google star rating and number of reviews today (we show nothing until you confirm)', 1)}
 ${cb('Should we use the QR "leave us a review" card at the front desk?', ['Yes, print it', 'No'])}`)}
 
 ${sec(9, 'The website itself', '', `
