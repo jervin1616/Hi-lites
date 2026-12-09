@@ -1,0 +1,17 @@
+---
+import { site } from '@/config/site';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const rows = [
+  ...site.hours.map((h) => ({ days: h.days.length > 1 ? `${h.days[0].slice(0, 3)} – ${h.days[h.days.length - 1].slice(0, 3)}` : h.days[0], label: h.label })),
+  { days: site.closedDays.length > 1 ? `${site.closedDays[0].slice(0, 3)} – ${site.closedDays[site.closedDays.length - 1].slice(0, 3)}` : site.closedDays[0], label: 'Closed' },
+];
+---
+<dl class:list={['divide-y divide-sand-deep', cls]}>
+  {rows.map((r) => (
+    <div class="flex items-baseline justify-between gap-6 py-3">
+      <dt class="font-medium text-ink">{r.days}</dt>
+      <dd class="text-taupe-dark">{r.label}</dd>
+    </div>
+  ))}
+</dl>

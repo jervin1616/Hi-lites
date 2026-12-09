@@ -1,0 +1,17 @@
+---
+import StarRating from './StarRating.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+interface Props { author: string; rating: number; text: string; source: string; date?: string; placeholder?: boolean }
+const { author, rating, text, source, date, placeholder = false } = Astro.props;
+---
+<figure class="relative flex h-full flex-col rounded-2xl bg-ivory p-7 shadow-[var(--shadow-soft)]">
+  {placeholder && <PlaceholderBadge class="!right-4 !left-auto !top-4" />}
+  <StarRating rating={rating} />
+  <blockquote class="mt-4 flex-1 font-serif text-[1.35rem] leading-snug text-ink">
+    <p>&ldquo;{text}&rdquo;</p>
+  </blockquote>
+  <figcaption class="mt-5 border-t border-sand-deep pt-4 text-sm text-taupe-dark">
+    <span class="font-medium text-ink">{author}</span>
+    <span aria-hidden="true"> · </span>{source} review{date && <span>, {date}</span>}
+  </figcaption>
+</figure>

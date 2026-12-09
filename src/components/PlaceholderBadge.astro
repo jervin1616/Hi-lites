@@ -1,0 +1,15 @@
+---
+import { site } from '@/config/site';
+interface Props { label?: string; class?: string; inline?: boolean }
+const { label = 'Placeholder', class: cls = '', inline = false } = Astro.props;
+---
+{site.showPlaceholderBadges && (
+  <span
+    data-placeholder-badge
+    class:list={[
+      'z-10 select-none rounded-sm bg-ink px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory ring-1 ring-ivory/40',
+      inline ? 'inline-block align-middle' : 'pointer-events-none absolute left-2 top-2',
+      cls,
+    ]}
+  >{label}</span>
+)}

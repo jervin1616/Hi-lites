@@ -1,0 +1,18 @@
+---
+import Img from './Img.astro';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+interface Props { slug: string; name: string; title: string; photo: string; photoAlt?: string; specialties: string[]; placeholder?: boolean; delay?: number }
+const { slug, name, title, photo, photoAlt, specialties, placeholder = false, delay = 0 } = Astro.props;
+---
+<a href={`/stylists/${slug}`} class="group reveal block no-underline" style={`--d:${delay}ms`}>
+  <div class="img-zoom relative overflow-hidden rounded-[1.75rem] shadow-[var(--shadow-soft)]">
+    <Img slot={photo} alt={photoAlt || `Portrait of ${name}`} aspect="aspect-[4/5]" sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" widths={[360, 540, 720, 960]} badge={false} />
+    {placeholder && <PlaceholderBadge label="Placeholder bio and photo" />}
+  </div>
+  <div class="mt-5">
+    <h3 class="text-ink">{name}</h3>
+    <p class="mt-1 text-taupe-dark">{title}</p>
+    <p class="mt-2 text-sm text-taupe-dark">{specialties.join(' · ')}</p>
+    <span class="link-u mt-3 inline-block text-sm font-medium text-glass-deep">Read {name}'s story <span aria-hidden="true">→</span></span>
+  </div>
+</a>

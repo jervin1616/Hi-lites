@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage } from '@/lib/images';
+import PlaceholderBadge from './PlaceholderBadge.astro';
+
+interface Props {
+  slot: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;
+  class?: string;
+  imgClass?: string;
+  aspect?: string; // tailwind aspect class e.g. "aspect-[4/5]"
+  badge?: boolean;
+}
+const {
+  slot, alt, sizes = '100vw', widths = [480, 768, 1024, 1440, 1920],
+  priority = false, class: cls = '', imgClass = '', aspect = '', badge = true,
+} = Astro.props;
+const { image, placeholder } = resolveImage(slot);
+---
+<div class:list={['relative overflow-hidden', aspect, cls]}>
+  <Image
+    src={image}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    class:list={['h-full w-full object-cover', imgClass]}
+  />
+  {placeholder && badge && <PlaceholderBadge />}
+</div>

@@ -1,0 +1,31 @@
+---
+import { site, fullAddress, mapsDirectionsUrl, mapsEmbedUrl } from '@/config/site';
+---
+<div class="relative overflow-hidden rounded-[1.75rem] bg-sand shadow-[var(--shadow-soft)]" data-map-facade data-src={mapsEmbedUrl()}>
+  <div class="aspect-[4/3] w-full sm:aspect-[16/10]" data-map-slot>
+    <div class="flex h-full flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_30%_20%,var(--color-glass-soft),transparent_60%)] p-8 text-center">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-10 w-10 text-glass-deep" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <p class="font-serif text-2xl text-ink">{site.address.landmark}</p>
+      <p class="text-taupe-dark">{fullAddress()}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" class="btn btn-primary" data-map-load>Show map</button>
+        <a class="btn btn-secondary" href={mapsDirectionsUrl()} rel="noopener" target="_blank">Get directions<span class="sr-only"> (opens Google Maps)</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map-facade]').forEach((root) => {
+    const btn = root.querySelector('[data-map-load]');
+    btn?.addEventListener('click', () => {
+      const slot = root.querySelector('[data-map-slot]')!;
+      const f = document.createElement('iframe');
+      f.src = root.dataset.src!;
+      f.title = 'Map showing the location of Hi-Lites Salon';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'h-full w-full border-0';
+      slot.replaceChildren(f);
+    });
+  });
+</script>
