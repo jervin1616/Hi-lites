@@ -4,7 +4,8 @@ import cormorant from '@fontsource/cormorant-garamond/files/cormorant-garamond-l
 import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { site, absoluteUrl, fullAddress } from '@/config/site';
+import { site, absoluteUrl } from '@/config/site';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title?: string;
@@ -51,7 +52,29 @@ const salonSchema = {
     ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.value, reviewCount: site.rating.count } }
     : {}),
 };
-const schemas = [salonSchema, ...jsonLd];
+
+// Service catalog (from the services collection) so search engines see what the salon offers.
+const cats = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const catalog = {
+  '@type': 'OfferCatalog',
+  name: 'Salon services',
+  itemListElement: cats.map((c) => ({
+    '@type': 'OfferCatalog',
+    name: c.data.title,
+    itemListElement: c.data.items.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i.name, description: i.description } })),
+  })),
+};
+(salonSchema as Record<string, unknown>).hasOfferCatalog = catalog;
+(salonSchema as Record<string, unknown>).hasMap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
+
+// Breadcrumbs for inner pages.
+const labels: Record<string, string> = { services: 'Services', stylists: 'Stylists', bridal: 'Bridal', gallery: 'Gallery', about: 'About', reviews: 'Reviews', contact: 'Contact', 'join-our-team': 'Join Our Team' };
+const segs = Astro.url.pathname.split('/').filter(Boolean);
+const crumbs = [{ name: 'Home', path: '/' }, ...segs.map((s, i) => ({ name: labels[s] ?? s.charAt(0).toUpperCase() + s.slice(1), path: '/' + segs.slice(0, i + 1).join('/') }))];
+const breadcrumbs = segs.length
+  ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absoluteUrl(c.path) })) }
+  : null;
+const schemas = [salonSchema, ...(breadcrumbs ? [breadcrumbs] : []), ...jsonLd];
 ---
 <!doctype html>
 <html lang="en">

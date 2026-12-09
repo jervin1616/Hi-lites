@@ -3,7 +3,7 @@ name: Cheyenne
 title: "Color Specialist (placeholder title)"
 order: 1
 photo: stylist-cheyenne
-photoAlt: "Placeholder portrait slot for Cheyenne"
+photoAlt: "Cheyenne, stylist at Hi-Lites Salon in Ocean Isle Beach"
 specialties: ["Color", "Balayage", "Highlights"]
 specialty: "Dimensional color and balayage"
 philosophy: "Listen first, then build a plan around your hair and your lifestyle."

@@ -3,10 +3,19 @@
   "order": 5,
   "blurb": "Quick, gentle and discreet.",
   "image": "service-waxing",
-  "imageAlt": "Placeholder image for waxing services",
+  "imageAlt": "Calm waxing treatment room at Hi-Lites Salon",
   "items": [
-    { "name": "Lip Wax", "description": "A quick touch-up for smooth skin." },
-    { "name": "Chin Wax", "description": "Clean, precise and gentle." },
-    { "name": "Full Face Wax", "description": "A complete, comfortable service for a fresh look." }
+    {
+      "name": "Lip Wax",
+      "description": "A quick touch-up for smooth skin."
+    },
+    {
+      "name": "Chin Wax",
+      "description": "Clean, precise and gentle."
+    },
+    {
+      "name": "Full Face Wax",
+      "description": "A complete, comfortable service for a fresh look."
+    }
   ]
 }

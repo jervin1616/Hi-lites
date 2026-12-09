@@ -19,7 +19,7 @@ const person = {
   worksFor: { '@id': absoluteUrl('/#salon') }, url: absoluteUrl(`/stylists/${entry.id}`),
 };
 ---
-<Layout title={`${d.name}: ${d.specialty}`} description={`Meet ${d.name} at Hi-Lites Salon in Ocean Isle Beach, NC. ${d.specialty}. Call ${site.phone.display}.`} jsonLd={[person]}>
+<Layout title={`Meet ${d.name}, Ocean Isle Beach Stylist`} description={`Meet ${d.name} at Hi-Lites Salon in Ocean Isle Beach, NC: ${d.specialty.toLowerCase()}. Ask for ${d.name} when you call ${site.phone.display}.`} jsonLd={[person]}>
   <section class="section">
     <div class="container-x">
       <a href="/stylists" class="link-u mb-10 inline-block text-sm text-taupe-dark">← All stylists</a>

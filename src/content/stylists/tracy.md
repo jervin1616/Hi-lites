@@ -3,7 +3,7 @@ name: Tracy
 title: "Senior Stylist (placeholder title)"
 order: 2
 photo: stylist-tracy
-photoAlt: "Placeholder portrait slot for Tracy"
+photoAlt: "Tracy, stylist at Hi-Lites Salon in Ocean Isle Beach"
 specialties: ["Cuts", "Styling", "Men's cuts"]
 specialty: "Precision cuts and everyday styling"
 philosophy: "A great cut should grow out gracefully and be easy to style at home."

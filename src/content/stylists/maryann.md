@@ -3,7 +3,7 @@ name: Maryann
 title: "Bridal and Occasion Stylist (placeholder title)"
 order: 3
 photo: stylist-maryann
-photoAlt: "Placeholder portrait slot for Maryann"
+photoAlt: "Maryann, stylist at Hi-Lites Salon in Ocean Isle Beach"
 specialties: ["Bridal", "Updos", "Special occasion"]
 specialty: "Bridal and special occasion hairstyling"
 philosophy: "Calm, prepared and personal: your day should feel effortless."

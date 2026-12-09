@@ -21,6 +21,7 @@ import PlaceholderBadge from './PlaceholderBadge.astro';
           <p class="mt-3 text-taupe-dark">{site.hoursNote} We schedule by phone so every client gets the time they deserve.</p>
         </div>
         <p class="text-taupe-dark">{site.address.parkingNote}</p>
+        <p class="text-taupe-dark">Serving {site.areasServed.slice(0, -1).join(', ')} and {site.areasServed[site.areasServed.length - 1]} clients, just minutes from the beach.</p>
         <Button href={site.phone.href}>Call {site.phone.display}</Button>
       </div>
     </div>

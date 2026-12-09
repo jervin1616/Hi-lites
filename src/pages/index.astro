@@ -25,8 +25,8 @@ const more = categories.filter((c) => !['color', 'hair', 'bridal'].includes(c.id
     <Img slot="hero" alt="" priority fill class="hero-drift -z-20" sizes="100vw" widths={[640, 1024, 1440, 1920]} />
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/60 to-ink/40"></div>
     <div class="container-x w-full pb-16 pt-32 sm:pb-24">
-      <p class="eyebrow rule-gold mb-5 max-w-fit">Ocean Isle Beach, NC · Since {site.established}</p>
-      <h1 class="max-w-4xl !text-ivory">Hair that looks like you,<span class="script mt-2 block !text-[0.8em]">on your best day.</span></h1>
+      <h1 class="eyebrow rule-gold mb-5 max-w-fit">Hair salon in Ocean Isle Beach, NC · Since {site.established}</h1>
+      <p class="display max-w-4xl text-ivory">Hair that looks like you,<span class="script mt-2 block !text-[0.8em]">on your best day.</span></p>
       <p class="mt-6 max-w-xl text-xl text-ivory/90">Expert color, thoughtful cuts and bridal styling from a family-friendly team that listens first.</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <Button href={site.phone.href} variant="light" data-call="hero">Call {site.phone.display}</Button>
@@ -51,7 +51,7 @@ const more = categories.filter((c) => !['color', 'hair', 'bridal'].includes(c.id
           <Button href="/services" variant="secondary">View services</Button>
         </div>
       </div>
-      <Img slot="intro" alt="" class="reveal gold-frame order-1 aspect-[4/5] rounded-[2rem] shadow-[var(--shadow-soft)] lg:order-2" sizes="(min-width:1024px) 40vw, 100vw" widths={[480, 768, 960]} />
+      <Img slot="intro" alt="Styling station inside Hi-Lites Salon in Ocean Isle Beach, NC" class="reveal gold-frame order-1 aspect-[4/5] rounded-[2rem] shadow-[var(--shadow-soft)] lg:order-2" sizes="(min-width:1024px) 40vw, 100vw" widths={[480, 768, 960]} />
     </div>
   </section>
 

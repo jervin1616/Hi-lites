@@ -2,7 +2,9 @@
 import { site, fullAddress } from '@/config/site';
 import HoursList from './HoursList.astro';
 import Logo from './Logo.astro';
+import { getCollection } from 'astro:content';
 const year = new Date().getFullYear();
+const categories = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const socials = Object.entries(site.social).filter(([, v]) => v);
 ---
 <footer class="on-dark border-t-2 border-gold bg-ink text-ivory">
@@ -11,6 +13,12 @@ const socials = Object.entries(site.social).filter(([, v]) => v);
       <Logo size="lg" class="items-start [&>span:last-child]:pl-1" />
       <p class="mt-5 max-w-sm text-ivory/75">{site.tagline}. Love your work. Love your salon. Family-friendly and team-oriented, serving Brunswick County since {site.established}.</p>
       <a href={site.phone.href} class="btn btn-light mt-7">Call {site.phone.display}</a>
+      <nav aria-label="Services" class="mt-8">
+        <p class="eyebrow mb-3">Services</p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          {categories.map((c) => (<li><a class="link-u !text-ivory/85" href={`/services#${c.id}`}>{c.data.title}</a></li>))}
+        </ul>
+      </nav>
       {socials.length > 0 && (
         <ul class="mt-6 flex gap-5">
           {socials.map(([k, v]) => (<li><a class="link-u !text-ivory capitalize" href={v as string} rel="noopener" target="_blank">{k}<span class="sr-only"> (opens in a new tab)</span></a></li>))}
@@ -25,6 +33,7 @@ const socials = Object.entries(site.social).filter(([, v]) => v);
         {site.address.city}, {site.address.region} {site.address.postalCode}
       </address>
       <p class="mt-4 text-sm text-ivory/60">{site.address.parkingNote}</p>
+      <p class="mt-3 text-sm text-ivory/60">Serving {site.areasServed.join(', ')}.</p>
     </div>
     <div class="md:col-span-4">
       <h2 class="eyebrow !text-gold-light !font-sans mb-3 !text-[0.78rem]">Hours</h2>

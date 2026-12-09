@@ -3,10 +3,19 @@
   "order": 3,
   "blurb": "Hair for weddings, proms, reunions and every celebration, planned in advance so the day feels easy.",
   "image": "service-bridal",
-  "imageAlt": "Placeholder image for bridal and occasion hair",
+  "imageAlt": "Bridal and special occasion hairstyle in Ocean Isle Beach",
   "items": [
-    { "name": "Bridal Styling", "description": "Wedding-day hair, with a trial in advance so you know exactly what to expect." },
-    { "name": "Bridal Party and Family", "description": "Coordinated styling for bridesmaids, mothers and guests, scheduled to keep your timeline on track." },
-    { "name": "Special Occasion Styling", "description": "Updos, curls and polished styles for events, portraits and nights out." }
+    {
+      "name": "Bridal Styling",
+      "description": "Wedding-day hair, with a trial in advance so you know exactly what to expect."
+    },
+    {
+      "name": "Bridal Party and Family",
+      "description": "Coordinated styling for bridesmaids, mothers and guests, scheduled to keep your timeline on track."
+    },
+    {
+      "name": "Special Occasion Styling",
+      "description": "Updos, curls and polished styles for events, portraits and nights out."
+    }
   ]
 }

@@ -11,7 +11,7 @@ export const site = {
   legalAlias: 'Hi Lites Salon',
   tagline: 'Color, cuts and bridal hair in Ocean Isle Beach',
   description:
-    'Hi-Lites Salon is a family-friendly, full-service hair salon in Ocean Isle Beach, NC, serving Brunswick County since 2011. Expert color, cuts, bridal styling, nails and waxing.',
+    'Family-friendly, full-service hair salon in Ocean Isle Beach, NC, serving Brunswick County since 2011. Color, cuts, bridal hair, nails and waxing.',
   established: 2011,
 
   /** Production URL. Override at build time with PUBLIC_SITE_URL. TODO: confirm domain. */
@@ -95,52 +95,54 @@ export const site = {
   areasServed: ['Ocean Isle Beach', 'Sunset Beach', 'Holden Beach', 'Calabash', 'Shallotte', 'Brunswick County'],
 
   seo: {
-    titleTemplate: '%s | Hi-Lites Salon, Ocean Isle Beach NC',
-    defaultTitle: 'Hi-Lites Salon | Hair Salon in Ocean Isle Beach, NC',
+    titleTemplate: '%s | Hi-Lites Salon',
+    defaultTitle: 'Hair Salon in Ocean Isle Beach, NC | Hi-Lites Salon',
     ogImage: '/og-default.png',
     pages: {
       home: {
         title: 'Hair Salon in Ocean Isle Beach, NC',
         description:
-          'Hi-Lites Salon in Ocean Isle Beach, NC: expert hair color, cuts, bridal styling, nails and waxing. Family-friendly, serving Brunswick County since 2011. Call (910) 579-2899.',
+          'Hi-Lites Salon in Ocean Isle Beach, NC: expert hair color, cuts and bridal styling since 2011. Serving Sunset Beach, Holden Beach and Shallotte. (910) 579-2899',
       },
       services: {
-        title: 'Hair Color, Cuts, Nails and Waxing',
+        title: 'Hair Color, Cuts & Nails, Ocean Isle Beach',
         description:
-          'Hair color, highlights, balayage, cuts, bridal styling, manicures, pedicures and waxing at Hi-Lites Salon in Ocean Isle Beach. We schedule by phone: (910) 579-2899.',
+          'Highlights, balayage, color correction, cuts, bridal hair, manicures, pedicures and waxing at Hi-Lites Salon in Ocean Isle Beach. Call (910) 579-2899.',
       },
       stylists: {
-        title: 'Meet Our Stylists',
+        title: 'Meet Our Ocean Isle Beach Stylists',
         description:
-          'Meet the Hi-Lites Salon team in Ocean Isle Beach, NC: Cheyenne, Tracy, Maryann and Lauren. Personal, listen-first hair care for Brunswick County.',
+          'Meet Cheyenne, Tracy, Maryann and Lauren, the stylists at Hi-Lites Salon in Ocean Isle Beach, NC. Personal, listen-first hair care for Brunswick County clients.',
       },
       bridal: {
         title: 'Bridal Hair in Ocean Isle Beach, NC',
         description:
-          'Bridal and wedding-party hair in Ocean Isle Beach, NC. Trials, day-of styling and special occasion hair for beach and destination weddings near Sunset Beach and Holden Beach.',
+          'Wedding and bridal party hair in Ocean Isle Beach, NC. Trials, day-of styling and special occasion hair near Sunset Beach, Holden Beach and Calabash. Call to plan.',
       },
       gallery: {
-        title: 'Gallery: Color, Cuts, Bridal and Nails',
-        description: 'A look at color, cuts, bridal styling and nails from Hi-Lites Salon, Ocean Isle Beach, NC.',
+        title: 'Hair Color, Cut & Bridal Gallery',
+        description:
+          'See color, cuts, bridal styling and nails from Hi-Lites Salon in Ocean Isle Beach, NC. Browse the gallery, then call (910) 579-2899 to talk about your look.',
       },
       about: {
-        title: 'About the Salon',
+        title: 'About Our Ocean Isle Beach Salon',
         description:
-          'Hi-Lites Salon has served Ocean Isle Beach and Brunswick County since 2011: a family-friendly, team-oriented salon built on listening and long-term client relationships.',
+          'Hi-Lites Salon has served Ocean Isle Beach and Brunswick County since 2011: a family-friendly, team-oriented salon built on listening and long-term clients.',
       },
       reviews: {
-        title: 'Client Reviews',
-        description: 'What clients say about Hi-Lites Salon in Ocean Isle Beach, NC.',
+        title: 'Client Reviews, Ocean Isle Beach Salon',
+        description:
+          'Read what clients say about Hi-Lites Salon in Ocean Isle Beach, NC: patient stylists, great color and cuts, and a clean, welcoming salon. Call (910) 579-2899.',
       },
       join: {
-        title: 'Join Our Team: Stylist and Booth Rental Opportunities',
+        title: 'Stylist Jobs & Booth Rent, Ocean Isle Beach',
         description:
-          'Hi-Lites Salon in Ocean Isle Beach, NC has chairs open for commission stylists and booth renters. Learn about both options and get in touch.',
+          'Hi-Lites Salon in Ocean Isle Beach, NC is hiring experienced stylists, with commission and booth rent options. See both paths and send an inquiry.',
       },
       contact: {
-        title: 'Contact and Visit',
+        title: 'Contact & Visit, Ocean Isle Beach Salon',
         description:
-          'Call Hi-Lites Salon at (910) 579-2899 or send a message. 925 Seaside Rd SW, Unit 8, Ocean Isle Beach, NC 28469, near Sunset Beach, Holden Beach, Calabash and Shallotte.',
+          'Call Hi-Lites Salon at (910) 579-2899 or send a message. 925 Seaside Rd SW, Unit 8, Ocean Isle Beach, NC, near Sunset Beach, Holden Beach and Shallotte.',
       },
     },
   },

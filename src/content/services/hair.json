@@ -3,9 +3,15 @@
   "order": 1,
   "blurb": "Cuts and styling for women and men, with a consultation every time. We listen first.",
   "image": "service-hair",
-  "imageAlt": "Placeholder image for hair services",
+  "imageAlt": "Haircut and style at Hi-Lites Salon in Ocean Isle Beach",
   "items": [
-    { "name": "Women's Wash, Cut and Style", "description": "A consultation, shampoo, precision cut and blow-dry finish tailored to your hair and your routine." },
-    { "name": "Men's Wash and Cut", "description": "A clean, well-proportioned cut with a wash and finish." }
+    {
+      "name": "Women's Wash, Cut and Style",
+      "description": "A consultation, shampoo, precision cut and blow-dry finish tailored to your hair and your routine."
+    },
+    {
+      "name": "Men's Wash and Cut",
+      "description": "A clean, well-proportioned cut with a wash and finish."
+    }
   ]
 }

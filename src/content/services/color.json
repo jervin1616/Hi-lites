@@ -3,11 +3,23 @@
   "order": 2,
   "blurb": "Color is where Hi-Lites earned its name. Natural-looking results that suit your skin tone and your maintenance appetite.",
   "image": "service-color",
-  "imageAlt": "Placeholder image for color services",
+  "imageAlt": "Balayage and highlights hair color at Hi-Lites Salon",
   "items": [
-    { "name": "Single Process Color", "description": "All-over color for coverage, richness or a fresh start, mixed for your tone." },
-    { "name": "Highlights and Balayage", "description": "Hand-placed brightness and soft, sun-kissed dimension that grows out gracefully." },
-    { "name": "Multi-Dimensional Color", "description": "Layered shades and tones for depth, movement and a custom look." },
-    { "name": "Color Correction", "description": "A careful, step-by-step plan to fix uneven, brassy or off-tone color. Start with a call so we can set aside enough time." }
+    {
+      "name": "Single Process Color",
+      "description": "All-over color for coverage, richness or a fresh start, mixed for your tone."
+    },
+    {
+      "name": "Highlights and Balayage",
+      "description": "Hand-placed brightness and soft, sun-kissed dimension that grows out gracefully."
+    },
+    {
+      "name": "Multi-Dimensional Color",
+      "description": "Layered shades and tones for depth, movement and a custom look."
+    },
+    {
+      "name": "Color Correction",
+      "description": "A careful, step-by-step plan to fix uneven, brassy or off-tone color. Start with a call so we can set aside enough time."
+    }
   ]
 }

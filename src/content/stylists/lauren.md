@@ -3,7 +3,7 @@ name: Lauren
 title: "Nail and Esthetic Specialist (placeholder title)"
 order: 4
 photo: stylist-lauren
-photoAlt: "Placeholder portrait slot for Lauren"
+photoAlt: "Lauren, stylist at Hi-Lites Salon in Ocean Isle Beach"
 specialties: ["Nails", "Gel polish", "Waxing"]
 specialty: "Manicures, pedicures and waxing"
 philosophy: "Clean, careful and unhurried: a little time for yourself done well."
