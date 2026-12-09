@@ -34,7 +34,7 @@ const categories = ['All', 'Cut', 'Color', 'Bridal', 'Nails'];
       <ul class="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
         {items.map((it, i) => (
           <li class="break-inside-avoid" data-cat={it.category}>
-            <button type="button" class="img-zoom group relative block w-full overflow-hidden rounded-2xl shadow-[var(--shadow-soft)]" data-open={i} data-full={it.full} data-alt={it.alt} data-category={it.category} aria-label={`Open photo: ${it.alt}`}>
+            <button type="button" class="img-zoom group relative block w-full overflow-hidden rounded-2xl shadow-[var(--shadow-soft)]" data-open={i} data-full={it.full} data-alt={it.alt} data-category={it.category}>
               <Img slot={it.image} alt={it.alt} imgClass="!h-auto" sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw" widths={[400, 640, 900]} />
               <span class="absolute bottom-3 left-3 rounded-full bg-ivory/90 px-3 py-1 text-xs font-medium tracking-wide text-ink">{it.category}</span>
             </button>
