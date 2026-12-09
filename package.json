@@ -20,5 +20,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "wrangler": "^4.172.1"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
   }
 }

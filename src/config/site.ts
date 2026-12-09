@@ -48,7 +48,7 @@ export const site = {
   },
 
   /** "Read more reviews on Google" target. TODO(owner): paste the Google Business reviews URL. */
-  googleReviewsUrl: '',
+  googleReviewsUrl: 'https://share.google/Rl9V7cnprnHbfjQvi', // TODO(owner): confirm this opens the Google reviews / write-a-review page
   /** Google Maps link used for "Get directions" (works without an API key). */
   mapsQuery: '925 Seaside Rd SW Unit 8, Ocean Isle Beach, NC 28469',
 
