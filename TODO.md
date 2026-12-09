@@ -37,3 +37,9 @@ Everything below is unverified (from public research) or still a placeholder. Se
 - [ ] Real Turnstile keys and Resend key in Cloudflare.
 - [ ] Set `PUBLIC_SHOW_PLACEHOLDERS=false` once nothing is placeholder.
 - [ ] Google Business Profile: match name, address, phone and hours to the site.
+
+## Reviews (added from owner-pasted Google text)
+- [ ] **Star ratings per review**: the paste did not include star counts, so all 12 are set to `5` in `src/content/reviews/reviews.json`. Confirm each against Google and correct any that differ.
+- [ ] Facebook reviews: owner is pasting these next.
+- [ ] Reviews were pasted verbatim (typos included). Dates were omitted because Google only gave relative dates ("a year ago"); add exact dates if wanted.
+- [ ] Left out on purpose: entries with no text, one spam-looking entry ("Berks County House Buyers"), and one critical review naming a stylist. Owner decision; if you show a star total, take it from Google's real aggregate, not from this curated set.

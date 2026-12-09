@@ -1,23 +1,74 @@
 [
   {
-    "author": "Placeholder P.",
+    "author": "Ruth R.",
     "rating": 5,
-    "text": "PLACEHOLDER REVIEW 1. This is not a real review. Replace with a review copied from Google.",
-    "source": "Google",
-    "placeholder": true
+    "text": "This salon is amazing! It is immaculate and welcoming. Cheyenne is so patient & pays attention to detail. I highly reccomend this salon.",
+    "source": "Google"
   },
   {
-    "author": "Sample S.",
+    "author": "Chasity R.",
     "rating": 5,
-    "text": "PLACEHOLDER REVIEW 2. This is not a real review. Replace with a review copied from Google or Facebook.",
-    "source": "Google",
-    "placeholder": true
+    "text": "I don’t even no where to begin and there aren’t enough stars to even say how much I love my hair stylist Tracy!!! I drive 3 hours just to get my hair done by Tracy, and I would do it every single time without hesitation. Truly the best hairstylist ever. Not only incredibly talented, but also someone who genuinely cares about their clients and their hair. I always leave feeling so confident and loving my hair more than ever. Absolutely worth the drive the time!!!",
+    "source": "Google"
   },
   {
-    "author": "Example E.",
+    "author": "Rosalee R.",
     "rating": 5,
-    "text": "PLACEHOLDER REVIEW 3. This is not a real review. Replace with a review copied from Google or Facebook.",
-    "source": "Facebook",
-    "placeholder": true
+    "text": "EVERY Stylist in the Salon is EXTREMELY Talented and Capable of Virtually Any style needed Contemporary or Traditional. I’ve been going to Maryann for 16 years but would trust any of the Stylist to cut my hair and I am extremely cautious about anyone cutting my hair",
+    "source": "Google"
+  },
+  {
+    "author": "Renee W.",
+    "rating": 5,
+    "text": "I met Tracy last evening. I was very impressed with this talented lady. She colored and cut my thick uneven short hair. Very pleased and booked my next appt. We had great conversation and she knows hair! So thankful Tracy had a cancelation and booked me same day. I belueve after 14 years in this county I have found my beautician. Go see Tracy and enjoy an evening of laughing and beauty. HI-LITES HAS A TEAM THAT WORKS WELL TOGETHER AND CLIENT SATISFACTION IS THEIR GOAL. See you all in March.",
+    "source": "Google"
+  },
+  {
+    "author": "Janine F.",
+    "rating": 5,
+    "text": "Cheyenne is NO. 1 ✨✨✨",
+    "source": "Google"
+  },
+  {
+    "author": "Kathy P.",
+    "rating": 5,
+    "text": "Very nice little salon. The girls are very friendly and I always love my hair when I walk out the door.",
+    "source": "Google"
+  },
+  {
+    "author": "Marilyn H.",
+    "rating": 5,
+    "text": "Lauren cut and styled my hair without knowing me at all.\nAbsolutely love the results.\nWill return as long as she is there!",
+    "source": "Google"
+  },
+  {
+    "author": "June S.",
+    "rating": 5,
+    "text": "Cheyenne and I have been seeing each other going on for 10 months and we have found a cut that works for my hair type. With patience from both of us I am beautiful naturally with the perfect cut.",
+    "source": "Google"
+  },
+  {
+    "author": "Maria M.",
+    "rating": 5,
+    "text": "The stylists are talented and fun 😁",
+    "source": "Google"
+  },
+  {
+    "author": "Amber R.",
+    "rating": 5,
+    "text": "Lauren is great! Thank you Thank you.",
+    "source": "Google"
+  },
+  {
+    "author": "Vincent M.",
+    "rating": 5,
+    "text": "Lauren is super and I see her every 4 weeks!",
+    "source": "Google"
+  },
+  {
+    "author": "Deb M.",
+    "rating": 5,
+    "text": "Love my new haircut!",
+    "source": "Google"
   }
 ]
