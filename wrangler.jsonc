@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hi-lites-salon",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "binding": "ASSETS" },
+  // KV namespaces are auto-provisioned on first deploy (no IDs to paste).
+  // SESSION is used by the Astro adapter; REVIEWS_CACHE backs the optional Google reviews feed.
+  "kv_namespaces": [{ "binding": "SESSION" }, { "binding": "REVIEWS_CACHE" }],
+  "observability": { "enabled": true },
+  "vars": {
+    // Non-secret config. Secrets (RESEND_API_KEY, TURNSTILE_SECRET_KEY, GOOGLE_PLACES_API_KEY) go in
+    // Cloudflare -> Workers -> Settings -> Variables and Secrets, never in this file.
+    "CONTACT_EMAIL": "TODO-salon@example.com",
+    "HIRING_EMAIL": "TODO-hiring@example.com",
+    "FROM_EMAIL": "Hi-Lites Website <website@example.com>",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "GOOGLE_PLACE_ID": "",
+    "ENABLE_GOOGLE_REVIEWS": "false"
+  }
+}
