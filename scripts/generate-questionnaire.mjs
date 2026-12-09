@@ -18,10 +18,12 @@ ${q('"Ask me about…" (2–3 topics clients should ask)')}
 <p class="opts"><span>☐ OK to show a portrait photo</span><span>☐ Prefer no photo</span><span>☐ I will approve the bio before it goes live</span></p></div>`;
 
 const MARK = 'data:image/png;base64,' + readFileSync(new URL('./assets/rising-tide-mark.png', import.meta.url)).toString('base64');
+const CZ = (w) => readFileSync(new URL(`./assets/cinzel-${w}.woff2`, import.meta.url)).toString('base64');
 const html = `<style>
 @font-face{font-family:S;src:url(data:font/woff2;base64,${f('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2')})}
 @font-face{font-family:K;src:url(data:font/woff2;base64,${f('@fontsource/kaushan-script/files/kaushan-script-latin-400-normal.woff2')})}
 @font-face{font-family:J;font-weight:100 900;src:url(data:font/woff2;base64,${f('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2')})}
+@font-face{font-family:Z;font-weight:700;src:url(data:font/woff2;base64,${CZ(700)})}
 @page{size:Letter;margin:.6in .65in}*{box-sizing:border-box;margin:0}
 body{font-family:J;color:#151413;font-size:10.5pt;line-height:1.35}
 header{background:#151413;color:#f7f2e9;padding:.3in .35in;border-bottom:3px solid #c9a24b;margin-bottom:.22in}
@@ -42,7 +44,7 @@ h3{font-family:S;font-weight:500;font-size:14pt;margin-bottom:4px}
 .pb{break-before:page}
 footer{margin-top:.2in;font-size:9pt;color:#7a6e60;text-align:center}
 .rtd{display:flex;align-items:center;justify-content:space-between;font-size:8.5pt;color:#5c5046;margin-bottom:.1in}
-.rtd b{font-weight:600;color:#0d1b2e;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt}.mk{height:26px;width:26px}.byfoot .mk{height:22px;width:22px}.rtd i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
+.rtd b{font-family:Z;font-weight:700;color:#0d1b2e;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt}.z{font-family:Z;font-weight:700;letter-spacing:.06em;color:#0d1b2e}.mk{height:26px;width:26px}.byfoot .mk{height:22px;width:22px}.rtd i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
 .byfoot{margin-top:.18in;padding-top:.1in;border-top:1px solid #c9a24b;display:flex;justify-content:center;align-items:center;gap:8px;font-size:8.5pt;color:#5c5046}
 </style>
 <div class="rtd"><i><img class="mk" src="${MARK}"> <b>Rising Tide Digital</b></i><span>risingtidedigital.us</span></div>
@@ -106,7 +108,7 @@ ${q('If not, which names would you like? (first, second and third choice)', 1)}
 ${cb('When someone sends a message from the website, how fast do you promise to call back?', ['Same day', 'Within 1 business day', 'Within 2 business days'])}
 ${q('Anything on the preview site you love, hate, or want changed?', 3)}`)}
 <footer>Thank you, Cheyenne. Send photos and files by email or text; answers can be a photo of these pages.</footer>
-<div class="byfoot"><img class="mk" src="${MARK}"><span>Website created by <b style="color:#0d1b2e">Rising Tide Digital LLC</b> &nbsp;·&nbsp; risingtidedigital.us</span></div>`;
+<div class="byfoot"><img class="mk" src="${MARK}"><span>Website created by <b class="z">Rising Tide Digital LLC</b> &nbsp;·&nbsp; risingtidedigital.us</span></div>`;
 
 const b = await chromium.launch(); const p = await b.newPage();
 await p.setContent(html); await p.evaluate(() => document.fonts.ready);
