@@ -2,7 +2,7 @@
 
 export type FormType = 'message' | 'bridal' | 'join';
 
-export const SPECIALTIES = ['Color', 'Cuts', 'Bridal', 'Nails', 'Waxing'] as const;
+export const SPECIALTIES = ['Color', 'Cuts', 'Bridal', 'Waxing'] as const;
 export const ARRANGEMENTS = ['Commission', 'Booth rental', 'Not sure'] as const;
 
 export interface CleanForm {

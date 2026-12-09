@@ -19,56 +19,38 @@
   },
   {
     "image": "gallery-04",
-    "category": "Nails",
-    "alt": "Nails by Hi-Lites Salon, Ocean Isle Beach",
-    "placeholder": true
-  },
-  {
-    "image": "gallery-05",
     "category": "Color",
     "alt": "Balayage by Hi-Lites Salon, Ocean Isle Beach",
     "placeholder": true
   },
   {
-    "image": "gallery-06",
+    "image": "gallery-05",
     "category": "Cut",
     "alt": "Cut and style by Hi-Lites Salon, Ocean Isle Beach",
     "placeholder": true
   },
   {
-    "image": "gallery-07",
+    "image": "gallery-06",
     "category": "Bridal",
     "alt": "Wedding hair by Hi-Lites Salon, Ocean Isle Beach",
     "placeholder": true
   },
   {
-    "image": "gallery-08",
-    "category": "Nails",
-    "alt": "Gel polish by Hi-Lites Salon, Ocean Isle Beach",
-    "placeholder": true
-  },
-  {
-    "image": "gallery-09",
+    "image": "gallery-07",
     "category": "Color",
     "alt": "Highlights by Hi-Lites Salon, Ocean Isle Beach",
     "placeholder": true
   },
   {
-    "image": "gallery-10",
+    "image": "gallery-08",
     "category": "Cut",
     "alt": "Men's cut by Hi-Lites Salon, Ocean Isle Beach",
     "placeholder": true
   },
   {
-    "image": "gallery-11",
+    "image": "gallery-09",
     "category": "Bridal",
     "alt": "Updo by Hi-Lites Salon, Ocean Isle Beach",
-    "placeholder": true
-  },
-  {
-    "image": "gallery-12",
-    "category": "Nails",
-    "alt": "Pedicure by Hi-Lites Salon, Ocean Isle Beach",
     "placeholder": true
   }
 ]

@@ -18,10 +18,10 @@ const items = await Promise.all(
     return { ...e, full: full.src };
   }),
 );
-const categories = ['All', 'Cut', 'Color', 'Bridal', 'Nails'];
+const categories = ['All', 'Cut', 'Color', 'Bridal'];
 ---
 <Layout title={seo.title} description={seo.description}>
-  <PageHero eyebrow="Gallery" title="A look at" accent="our work." intro="Color, cuts, bridal styling and nails. Real photos of real clients are coming soon." />
+  <PageHero eyebrow="Gallery" title="A look at" accent="our work." intro="Color, cuts and bridal styling. Real photos of real clients are coming soon." />
   <section class="section" data-gallery>
     <div class="container-x">
       <div role="group" aria-label="Filter gallery" class="mb-10 flex flex-wrap gap-2">

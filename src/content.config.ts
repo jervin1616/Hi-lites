@@ -80,7 +80,7 @@ const gallery = defineCollection({
   schema: z.object({
     image: slot,
     alt: z.string(),
-    category: z.enum(['Cut', 'Color', 'Bridal', 'Nails']),
+    category: z.enum(['Cut', 'Color', 'Bridal']),
     placeholder: z.boolean().default(true),
   }),
 });

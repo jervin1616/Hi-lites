@@ -22,19 +22,18 @@ Black walls and chairs, white fixtures, metallic gold, cream, plus a rose/berry 
 | `service-hair` | Services, Home | 1200×1500 (4:5) | Cut and style result |
 | `service-color` | Services, Home | 1200×1500 (4:5) | Balayage / highlights result |
 | `service-bridal` | Services, Bridal | 1200×1500 (4:5) | Bridal hair detail |
-| `service-nails` | Services | 1200×1500 (4:5) | Manicure / gel polish |
 | `service-waxing` | Services | 1200×1500 (4:5) | Calm treatment-room detail (no people required) |
 | `stylist-cheyenne` | Stylists, Home, bio page | 1200×1500 (4:5) | Portrait of Cheyenne (with her permission) |
 | `stylist-tracy` | same | 1200×1500 (4:5) | Portrait of Tracy |
 | `stylist-maryann` | same | 1200×1500 (4:5) | Portrait of Maryann |
 | `stylist-lauren` | same | 1200×1500 (4:5) | Portrait of Lauren |
-| `gallery-01` … `gallery-12` | Gallery | ~1200 px on the long edge; any ratio (masonry keeps it) | Work photos. Category is set per image in `src/content/gallery/gallery.json` (Cut, Color, Bridal, Nails). |
+| `gallery-01` … `gallery-09` | Gallery | ~1200 px on the long edge; any ratio (masonry keeps it) | Work photos. Category is set per image in `src/content/gallery/gallery.json` (Cut, Color, Bridal). |
 | `public/og-default.png` | Social sharing (Open Graph / Twitter) | 1200×630 PNG | Replace with a branded photo or run `node scripts/generate-brand-assets.mjs` |
 | `public/favicon.svg`, `public/apple-touch-icon.png` | Browser tab / iOS | SVG, 180×180 PNG | Logo mark |
 
 ## Adding a gallery photo
-1. Add `gallery-13.jpg` to `src/assets/placeholders/`.
-2. Add an entry to `src/content/gallery/gallery.json`: `{ "image": "gallery-13", "alt": "Describe the photo", "category": "Color", "placeholder": false }`.
+1. Add `gallery-10.jpg` to `src/assets/placeholders/`.
+2. Add an entry to `src/content/gallery/gallery.json`: `{ "image": "gallery-10", "alt": "Describe the photo", "category": "Color", "placeholder": false }`.
 
 ## Alt text
 Write alt text that describes the photo for someone who cannot see it. Decorative backgrounds (hero, banner) use empty alt on purpose.
