@@ -17,6 +17,7 @@ ${q('In one sentence, ' + n + "'s approach to hair (philosophy)")}
 ${q('"Ask me about…" (2–3 topics clients should ask)')}
 <p class="opts"><span>☐ OK to show a portrait photo</span><span>☐ Prefer no photo</span><span>☐ I will approve the bio before it goes live</span></p></div>`;
 
+const MARK = 'data:image/png;base64,' + readFileSync(new URL('./assets/rising-tide-mark.png', import.meta.url)).toString('base64');
 const html = `<style>
 @font-face{font-family:S;src:url(data:font/woff2;base64,${f('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2')})}
 @font-face{font-family:K;src:url(data:font/woff2;base64,${f('@fontsource/kaushan-script/files/kaushan-script-latin-400-normal.woff2')})}
@@ -41,10 +42,10 @@ h3{font-family:S;font-weight:500;font-size:14pt;margin-bottom:4px}
 .pb{break-before:page}
 footer{margin-top:.2in;font-size:9pt;color:#7a6e60;text-align:center}
 .rtd{display:flex;align-items:center;justify-content:space-between;font-size:8.5pt;color:#5c5046;margin-bottom:.1in}
-.rtd b{font-weight:600;color:#0f6e7a;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt}.rtd i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
+.rtd b{font-weight:600;color:#0d1b2e;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt}.mk{height:26px;width:26px}.byfoot .mk{height:22px;width:22px}.rtd i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
 .byfoot{margin-top:.18in;padding-top:.1in;border-top:1px solid #c9a24b;display:flex;justify-content:center;align-items:center;gap:8px;font-size:8.5pt;color:#5c5046}
 </style>
-<div class="rtd"><i><svg viewBox="0 0 40 16" width="26" height="11" fill="none" stroke="#0f6e7a" stroke-width="2.6" stroke-linecap="round"><path d="M2 5c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M2 12c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/></svg> <b>Rising Tide Digital</b></i><span>risingtidedigital.us</span></div>
+<div class="rtd"><i><img class="mk" src="${MARK}"> <b>Rising Tide Digital</b></i><span>risingtidedigital.us</span></div>
 <header><div class="k">Hi-Lites</div><div class="s">Salon</div><h1>Website questions for Cheyenne</h1><p>About 30 minutes. Short answers are perfect. Skip anything you are unsure about and we will come back to it.</p></header>
 <div class="note"><b>How this works:</b> the new website is built and live as a preview. The words and facts on it are placeholders until you confirm them. Nothing here will be published without your OK. We are <b>not</b> adding online booking: every visit starts with a phone call.</div>
 
@@ -105,7 +106,7 @@ ${q('If not, which names would you like? (first, second and third choice)', 1)}
 ${cb('When someone sends a message from the website, how fast do you promise to call back?', ['Same day', 'Within 1 business day', 'Within 2 business days'])}
 ${q('Anything on the preview site you love, hate, or want changed?', 3)}`)}
 <footer>Thank you, Cheyenne. Send photos and files by email or text; answers can be a photo of these pages.</footer>
-<div class="byfoot"><svg viewBox="0 0 40 16" width="26" height="11" fill="none" stroke="#0f6e7a" stroke-width="2.6" stroke-linecap="round"><path d="M2 5c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M2 12c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/></svg><span>Website created by <b style="color:#0f6e7a">Rising Tide Digital LLC</b> &nbsp;·&nbsp; risingtidedigital.us</span></div>`;
+<div class="byfoot"><img class="mk" src="${MARK}"><span>Website created by <b style="color:#0d1b2e">Rising Tide Digital LLC</b> &nbsp;·&nbsp; risingtidedigital.us</span></div>`;
 
 const b = await chromium.launch(); const p = await b.newPage();
 await p.setContent(html); await p.evaluate(() => document.fonts.ready);
