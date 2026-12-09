@@ -1,0 +1,23 @@
+[
+  {
+    "author": "Placeholder P.",
+    "rating": 5,
+    "text": "PLACEHOLDER REVIEW 1. This is not a real review. Replace with a review copied from Google.",
+    "source": "Google",
+    "placeholder": true
+  },
+  {
+    "author": "Sample S.",
+    "rating": 5,
+    "text": "PLACEHOLDER REVIEW 2. This is not a real review. Replace with a review copied from Google or Facebook.",
+    "source": "Google",
+    "placeholder": true
+  },
+  {
+    "author": "Example E.",
+    "rating": 5,
+    "text": "PLACEHOLDER REVIEW 3. This is not a real review. Replace with a review copied from Google or Facebook.",
+    "source": "Facebook",
+    "placeholder": true
+  }
+]
